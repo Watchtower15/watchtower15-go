@@ -158,14 +158,103 @@ func callEmpty(ctx context.Context, r *runner, op string, path []string, params 
 	return nil
 }
 
+// readPage decodes a page's envelope into its items, cursor and total, and the raw meta.
+func readPage[T any](op string, res *transport.Result) (items []T, cursor string, total *int64, meta json.RawMessage, err error) {
+	var env struct {
+		Data       []json.RawMessage `json:"data"`
+		NextCursor *string           `json:"next_cursor"`
+		Total      *int64            `json:"total"`
+		Meta       json.RawMessage   `json:"meta"`
+	}
+	if err := json.Unmarshal(res.Body, &env); err != nil {
+		return nil, "", nil, nil, unexpected(op, res.Status, "the answer does not decode: "+err.Error())
+	}
+	items = make([]T, 0, len(env.Data))
+	for i, raw := range env.Data {
+		var item T
+		if err := json.Unmarshal(raw, &item); err != nil {
+			return nil, "", nil, nil, unexpected(op, res.Status, fmt.Sprintf("item %d does not decode: %v", i, err))
+		}
+		items = append(items, item)
+	}
+	if env.NextCursor != nil {
+		cursor = *env.NextCursor
+	}
+	return items, cursor, env.Total, env.Meta, nil
+}
+
 func callPage[T any](ctx context.Context, r *runner, op string, path []string, params any, opts []option.RequestOption) (*Page[T], error) {
-	panic("not implemented")
+	res, info, _, err := r.exec(ctx, op, path, params, opts)
+	if err != nil {
+		return nil, err
+	}
+	items, cursor, total, _, err := readPage[T](op, res)
+	if err != nil {
+		return nil, err
+	}
+	page := &Page[T]{Data: items, NextCursor: cursor, Total: total, Info: info}
+	page.next = func(ctx context.Context) (*Page[T], error) {
+		if err := r.core.pace(ctx, op, info); err != nil {
+			return nil, err
+		}
+		again, err := withCursor(params, cursor)
+		if err != nil {
+			return nil, err
+		}
+		return callPage[T](ctx, r, op, path, again, opts)
+	}
+	return page, nil
 }
 
 func callMetaPage[T, M any](ctx context.Context, r *runner, op string, path []string, params any, opts []option.RequestOption) (*MetaPage[T, M], error) {
-	panic("not implemented")
+	res, info, _, err := r.exec(ctx, op, path, params, opts)
+	if err != nil {
+		return nil, err
+	}
+	items, cursor, total, rawMeta, err := readPage[T](op, res)
+	if err != nil {
+		return nil, err
+	}
+	page := &MetaPage[T, M]{Data: items, NextCursor: cursor, Total: total, Info: info}
+	if len(rawMeta) > 0 && string(rawMeta) != "null" {
+		var m M
+		if err := json.Unmarshal(rawMeta, &m); err != nil {
+			return nil, unexpected(op, res.Status, "the meta does not decode: "+err.Error())
+		}
+		page.Meta = &m
+	}
+	page.next = func(ctx context.Context) (*MetaPage[T, M], error) {
+		if err := r.core.pace(ctx, op, info); err != nil {
+			return nil, err
+		}
+		again, err := withCursor(params, cursor)
+		if err != nil {
+			return nil, err
+		}
+		return callMetaPage[T, M](ctx, r, op, path, again, opts)
+	}
+	return page, nil
 }
 
+// all walks every item of every page, fetching the next page only when the last is used up, with the pacing of GetNextPage; an error is yielded once and ends the walk.
 func all[T any](ctx context.Context, r *runner, op string, path []string, params any, opts []option.RequestOption) iter.Seq2[T, error] {
-	panic("not implemented")
+	return func(yield func(T, error) bool) {
+		page, err := callPage[T](ctx, r, op, path, params, opts)
+		for {
+			if err != nil {
+				var zero T
+				yield(zero, err)
+				return
+			}
+			for _, item := range page.Data {
+				if !yield(item, nil) {
+					return
+				}
+			}
+			if !page.HasNextPage() {
+				return
+			}
+			page, err = page.GetNextPage(ctx)
+		}
+	}
 }

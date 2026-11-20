@@ -29,6 +29,7 @@ type reqRecord struct {
 	method string
 	header http.Header
 	body   string
+	query  string
 }
 
 type recorder struct {
@@ -39,7 +40,7 @@ type recorder struct {
 func (r *recorder) add(req *http.Request) {
 	b, _ := io.ReadAll(req.Body)
 	r.mu.Lock()
-	r.reqs = append(r.reqs, reqRecord{req.Method, req.Header.Clone(), string(b)})
+	r.reqs = append(r.reqs, reqRecord{req.Method, req.Header.Clone(), string(b), req.URL.RawQuery})
 	r.mu.Unlock()
 }
 
