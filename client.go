@@ -6,7 +6,7 @@ import "github.com/watchtower15/watchtower15-go/option"
 type Client struct {
 	APIServices
 
-	r *runner
+	r *runner //nolint:unused // read by NewClient once row 3.3 fills it
 }
 
 // NewClient builds a client from options; it reads no environment unless option.WithEnvironment is given.

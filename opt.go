@@ -2,8 +2,8 @@ package watchtower15
 
 // Opt is an optional request field with three states: absent (the zero value), null and a value.
 type Opt[T any] struct {
-	value T
-	state uint8
+	value T     //nolint:unused // read by the helpers once row 4.1 fills them
+	state uint8 //nolint:unused // read by the helpers once row 4.1 fills them
 }
 
 // Some returns an Opt holding v.
