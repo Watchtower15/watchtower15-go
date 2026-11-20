@@ -3,6 +3,7 @@ package watchtower15
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 
 	"github.com/watchtower15/watchtower15-go/option"
 )
@@ -97,4 +98,134 @@ func init() {
 	operationTable["test.things.delete"] = operationSpec{method: "DELETE", path: "/things/{thing_uuid}", pathParams: []string{"thing_uuid"}, retryPolicy: "connect_only", status: 204, shape: "empty"}
 	operationTable["test.things.view"] = operationSpec{method: "GET", path: "/things/{thing_uuid}", pathParams: []string{"thing_uuid"}, retryPolicy: "read", status: 200, shape: "data"}
 	operationTable["test.things.search"] = operationSpec{method: "GET", path: "/things", queryParams: []string{"since", "tags", "name", "count", "flag", "ratio"}, retryPolicy: "read", status: 200, shape: "data"}
+}
+
+// The unions: testFinding is chosen by its kind const, testTestResult by its members' required properties.
+
+type testFindingPosture struct {
+	Kind  string `json:"kind"`
+	Check string `json:"check"`
+}
+
+type testFindingVulnerability struct {
+	Kind string `json:"kind"`
+	CVE  string `json:"cve"`
+}
+
+type testFinding struct {
+	v0      *testFindingPosture
+	v1      *testFindingVulnerability
+	variant string
+	raw     json.RawMessage
+}
+
+func (u testFinding) RawJSON() json.RawMessage { return u.raw }
+
+func (u testFinding) Variant() string { return u.variant }
+
+func (u testFinding) AsTestFindingPosture() (*testFindingPosture, bool) { return u.v0, u.v0 != nil }
+
+func (u testFinding) AsTestFindingVulnerability() (*testFindingVulnerability, bool) {
+	return u.v1, u.v1 != nil
+}
+
+func (u *testFinding) UnmarshalJSON(b []byte) error {
+	var object map[string]json.RawMessage
+	if err := json.Unmarshal(b, &object); err != nil {
+		return fmt.Errorf("testFinding: not an object: %w", err)
+	}
+	if object == nil {
+		return fmt.Errorf("testFinding: not an object")
+	}
+	*u = testFinding{raw: append(json.RawMessage(nil), b...)}
+	var tag string
+	if v, ok := object["kind"]; ok {
+		_ = json.Unmarshal(v, &tag)
+	}
+	switch tag {
+	case "posture":
+		var m testFindingPosture
+		if err := json.Unmarshal(b, &m); err != nil {
+			return err
+		}
+		u.v0 = &m
+		u.variant = "testFindingPosture"
+	case "vulnerability":
+		var m testFindingVulnerability
+		if err := json.Unmarshal(b, &m); err != nil {
+			return err
+		}
+		u.v1 = &m
+		u.variant = "testFindingVulnerability"
+	}
+	return nil
+}
+
+type testTestResultFirst struct {
+	Status string `json:"status"`
+}
+
+type testTestResultSecond struct {
+	Status string   `json:"status"`
+	Steps  []string `json:"steps"`
+}
+
+type testTestResult struct {
+	v0      *testTestResultFirst
+	v1      *testTestResultSecond
+	variant string
+	raw     json.RawMessage
+}
+
+func (u testTestResult) RawJSON() json.RawMessage { return u.raw }
+
+func (u testTestResult) Variant() string { return u.variant }
+
+func (u testTestResult) AsTestTestResultFirst() (*testTestResultFirst, bool) {
+	return u.v0, u.v0 != nil
+}
+
+func (u testTestResult) AsTestTestResultSecond() (*testTestResultSecond, bool) {
+	return u.v1, u.v1 != nil
+}
+
+func (u *testTestResult) UnmarshalJSON(b []byte) error {
+	var object map[string]json.RawMessage
+	if err := json.Unmarshal(b, &object); err != nil {
+		return fmt.Errorf("testTestResult: not an object: %w", err)
+	}
+	if object == nil {
+		return fmt.Errorf("testTestResult: not an object")
+	}
+	*u = testTestResult{raw: append(json.RawMessage(nil), b...)}
+	switch {
+	case unionHas(object, "status"):
+		var m testTestResultFirst
+		if err := json.Unmarshal(b, &m); err != nil {
+			return err
+		}
+		u.v0 = &m
+		u.variant = "testTestResultFirst"
+	case unionHas(object, "status", "steps"):
+		var m testTestResultSecond
+		if err := json.Unmarshal(b, &m); err != nil {
+			return err
+		}
+		u.v1 = &m
+		u.variant = "testTestResultSecond"
+	}
+	return nil
+}
+
+func (s *testService) Findings(ctx context.Context, params *testNoParams, opts ...option.RequestOption) ([]testFinding, error) {
+	return call[[]testFinding](ctx, s.r, "test.things.findings", nil, params, opts)
+}
+
+func (s *testService) Result(ctx context.Context, params *testNoParams, opts ...option.RequestOption) (*testTestResult, error) {
+	return call[*testTestResult](ctx, s.r, "test.things.result", nil, params, opts)
+}
+
+func init() {
+	operationTable["test.things.findings"] = operationSpec{method: "GET", path: "/things/findings", retryPolicy: "read", status: 200, shape: "data"}
+	operationTable["test.things.result"] = operationSpec{method: "GET", path: "/things/result", retryPolicy: "read", status: 200, shape: "data"}
 }
