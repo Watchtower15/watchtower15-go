@@ -1,6 +1,9 @@
 package watchtower15
 
-import "errors"
+import (
+	"errors"
+	"fmt"
+)
 
 // ErrConfiguration is the kind of every *ConfigError: errors.Is(err, ErrConfiguration) is true for each.
 var ErrConfiguration = errors.New("watchtower15: configuration error")
@@ -27,3 +30,35 @@ func (e *ConfigError) Is(target error) bool { return target == ErrConfiguration 
 func configError(option, variable, reason string) *ConfigError {
 	return &ConfigError{Option: option, Variable: variable, Reason: reason}
 }
+
+// ErrConnection is the kind of every *ConnectionError.
+var ErrConnection = errors.New("watchtower15: connection error")
+
+// ConnectionError is a failure to get an answer: the connection, the timeout, an answer over 16 MiB, a cancelled context. Its message carries no header value.
+type ConnectionError struct {
+	// Op names the operation that was being sent.
+	Op string
+
+	// Sent is true when the request was written to the connection, so the server may have acted on it; false when it was never written.
+	Sent bool
+
+	// TooLarge is true when the answer went over 16 MiB.
+	TooLarge bool
+
+	err error
+}
+
+// Error returns the message.
+func (e *ConnectionError) Error() string {
+	state := "the request was not sent"
+	if e.Sent {
+		state = "the request was sent"
+	}
+	return fmt.Sprintf("watchtower15: %s: %v (%s)", e.Op, e.err, state)
+}
+
+// Unwrap returns the cause, so errors.Is(err, context.Canceled) and the like work through it.
+func (e *ConnectionError) Unwrap() error { return e.err }
+
+// Is reports whether target is ErrConnection.
+func (e *ConnectionError) Is(target error) bool { return target == ErrConnection }

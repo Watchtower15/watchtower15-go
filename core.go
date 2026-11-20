@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"errors"
 	"log/slog"
 	"net/http"
 	"net/url"
@@ -15,6 +16,7 @@ import (
 
 	"github.com/watchtower15/watchtower15-go/internal/credentials"
 	"github.com/watchtower15/watchtower15-go/internal/requestconfig"
+	"github.com/watchtower15/watchtower15-go/internal/transport"
 	"github.com/watchtower15/watchtower15-go/internal/useragent"
 )
 
@@ -133,7 +135,7 @@ func newCore(cfg *requestconfig.RequestConfig) (*core, error) {
 		timeout:        timeout,
 		connectTimeout: connect,
 		maxRetries:     retries,
-		httpClient:     cfg.HTTPClient,
+		httpClient:     transport.NewClient(cfg.HTTPClient, connect),
 		clock:          clock,
 		logger:         logger,
 		userAgent:      useragent.Build(Version, runtime.Version(), framework, cfg.AppInfo),
@@ -282,4 +284,36 @@ func (c *core) describe() map[string]any {
 		"max_retries":     c.maxRetries,
 		"app_info":        c.appInfo,
 	}
+}
+
+// request is one HTTP request the SDK sends: what an operation, a push or a check hands to the transport.
+type request struct {
+	op     string
+	method string
+	url    string
+	header http.Header
+	body   []byte
+}
+
+// attempt sends a request once, with the SDK's headers: the User-Agent and Accept, and the bearer when the credential is not "". A failure to get an answer is a
+// *ConnectionError.
+func (c *core) attempt(ctx context.Context, req *request, bearer string, timeout time.Duration) (*transport.Result, error) {
+	h := make(http.Header, len(req.header)+3)
+	for k, vs := range req.header {
+		h[k] = append([]string(nil), vs...)
+	}
+	h.Set("User-Agent", c.userAgent)
+	h.Set("Accept", "application/json")
+	if bearer != "" {
+		h.Set("Authorization", "Bearer "+bearer)
+	}
+	res, err := transport.Do(ctx, c.httpClient, req.method, req.url, h, req.body, timeout)
+	if err != nil {
+		var te *transport.Error
+		if errors.As(err, &te) {
+			return nil, &ConnectionError{Op: req.op, Sent: te.Sent, TooLarge: te.TooLarge, err: te.Err}
+		}
+		return nil, &ConnectionError{Op: req.op, err: err}
+	}
+	return res, nil
 }
