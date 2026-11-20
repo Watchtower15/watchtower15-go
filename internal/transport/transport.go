@@ -85,6 +85,9 @@ func Do(ctx context.Context, c *http.Client, method, url string, header http.Hea
 	if err != nil {
 		return nil, &Error{Err: err}
 	}
+	// net/http would send a request that carries an Idempotency-Key again by itself, on a reused connection the server closed; the SDK's own retries are the only ones, so a
+	// body cannot be replayed: it has no GetBody.
+	req.GetBody = nil
 	for k, vs := range header {
 		for _, v := range vs {
 			req.Header.Add(k, v)

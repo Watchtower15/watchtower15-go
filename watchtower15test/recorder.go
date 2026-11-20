@@ -227,11 +227,11 @@ func (r *Recorder) recordPoints(body []byte) int {
 func (r *Recorder) recordLines(body []byte) int {
 	var env struct {
 		Lines []struct {
-			Message    string `json:"message"`
-			LogLevel   string `json:"log_level"`
-			StreamName string `json:"stream_name"`
-			RawLine    string `json:"raw_line"`
-			LoggedAt   string `json:"logged_at"`
+			Message    string          `json:"message"`
+			LogLevel   string          `json:"log_level"`
+			StreamName string          `json:"stream_name"`
+			RawLine    string          `json:"raw_line"`
+			LoggedAt   json.RawMessage `json:"logged_at"`
 		} `json:"lines"`
 	}
 	if json.Unmarshal(body, &env) != nil {
@@ -239,8 +239,15 @@ func (r *Recorder) recordLines(body []byte) int {
 	}
 	for _, l := range env.Lines {
 		line := Line{Message: l.Message, LogLevel: l.LogLevel, StreamName: l.StreamName, RawLine: l.RawLine}
-		if at, err := time.Parse("2006-01-02T15:04:05.000Z", l.LoggedAt); err == nil {
-			line.LoggedAt = at
+		var ms int64
+		var text string
+		switch {
+		case json.Unmarshal(l.LoggedAt, &ms) == nil && ms != 0:
+			line.LoggedAt = time.UnixMilli(ms).UTC()
+		case json.Unmarshal(l.LoggedAt, &text) == nil:
+			if at, err := time.Parse("2006-01-02T15:04:05.000Z", text); err == nil {
+				line.LoggedAt = at
+			}
 		}
 		r.lines = append(r.lines, line)
 	}

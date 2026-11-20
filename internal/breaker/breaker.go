@@ -55,6 +55,14 @@ func (s *Store) Clear(hash string, probeUntilMs int64) {
 	s.mu.Unlock()
 }
 
+// Reset forgets every stop, hold and report of the store: a test that shares the process-wide store between scenarios starts each with none.
+func (s *Store) Reset() {
+	s.mu.Lock()
+	s.entries = map[string]Entry{}
+	s.reported = map[string]int64{}
+	s.mu.Unlock()
+}
+
 // LastReported is when a standing reason was last reported for a token hash, and whether it ever was.
 func (s *Store) LastReported(hash, reason string) (int64, bool) {
 	s.mu.Lock()

@@ -46,11 +46,11 @@ func (s *ingestRecorder) RoundTrip(r *http.Request) (*http.Response, error) {
 	switch r.URL.Path {
 	case svcLinesPath:
 		var env struct {
-			Lines []map[string]string `json:"lines"`
+			Lines []map[string]any `json:"lines"`
 		}
 		_ = json.Unmarshal(plain, &env)
 		for _, l := range env.Lines {
-			s.lines = append(s.lines, l["message"])
+			s.lines = append(s.lines, fmt.Sprint(l["message"]))
 		}
 		s.order = append(s.order, "logs")
 	case svcMetricsPath:

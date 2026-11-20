@@ -73,7 +73,7 @@ func (p *MetaPage[T, M]) GetNextPage(ctx context.Context) (*MetaPage[T, M], erro
 }
 
 // pace waits, before a next page is fetched, for a rate limit the last answer spent: the reset when it is within the cap, else an *Error without a send.
-func (c *core) pace(ctx context.Context, op string, info ResponseInfo) error {
+func (c *core) pace(ctx context.Context, op string, info ResponseInfo, maxWait time.Duration) error {
 	rl := info.RateLimit
 	if rl == nil || rl.Remaining > 0 || rl.ResetAt.IsZero() {
 		return nil
@@ -83,6 +83,9 @@ func (c *core) pace(ctx context.Context, op string, info ResponseInfo) error {
 		return nil
 	}
 	limit := time.Duration(house().Retry.MaxRetryWaitS) * time.Second
+	if maxWait > 0 {
+		limit = maxWait
+	}
 	if wait <= limit {
 		if err := c.clock.Sleep(ctx, wait); err != nil {
 			return err

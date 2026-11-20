@@ -38,14 +38,23 @@ type push struct {
 func (s *stub) RoundTrip(r *http.Request) (*http.Response, error) {
 	raw, _ := io.ReadAll(r.Body)
 	var env struct {
-		Lines []map[string]string `json:"lines"`
+		Lines []map[string]any `json:"lines"`
 	}
 	if zr, err := gzip.NewReader(bytes.NewReader(raw)); err == nil {
 		plain, _ := io.ReadAll(zr)
-		_ = json.Unmarshal(plain, &env)
+		dec := json.NewDecoder(bytes.NewReader(plain))
+		dec.UseNumber()
+		_ = dec.Decode(&env)
+	}
+	lines := make([]map[string]string, len(env.Lines))
+	for i, l := range env.Lines {
+		lines[i] = map[string]string{}
+		for k, v := range l {
+			lines[i][k] = fmt.Sprint(v)
+		}
 	}
 	s.mu.Lock()
-	s.pushes = append(s.pushes, push{key: r.Header.Get("Idempotency-Key"), lines: env.Lines})
+	s.pushes = append(s.pushes, push{key: r.Header.Get("Idempotency-Key"), lines: lines})
 	n := len(s.pushes)
 	behave := s.behave
 	s.mu.Unlock()

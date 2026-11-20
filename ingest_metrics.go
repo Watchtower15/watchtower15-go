@@ -72,7 +72,7 @@ func (p *MetricsPublisher) List(ctx context.Context, opts ...option.RequestOptio
 		return nil, err
 	}
 	if settings.idempotencyKey != "" {
-		return nil, configError("WithIdempotencyKey", "", "option.WithIdempotencyKey is refused on a read")
+		return nil, configError("WithIdempotencyKey", "", "option.WithIdempotencyKey (idempotency_key) is refused on a read")
 	}
 	res, _, err := p.c.send(ctx, &sendSpec{api: apiIngest, op: opMetricsList, method: http.MethodGet, url: p.c.ingestURL + pathMetrics, credential: credentials.KindMetricsToken,
 		policy: policyRead, settings: settings})

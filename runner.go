@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"reflect"
 	"strings"
+	"time"
 
 	"github.com/watchtower15/watchtower15-go/internal/credentials"
 	"github.com/watchtower15/watchtower15-go/internal/query"
@@ -91,7 +92,7 @@ func (r *runner) exec(ctx context.Context, op string, pathValues []string, param
 		}
 		header.Set("Idempotency-Key", key)
 	} else if settings.idempotencyKey != "" {
-		return nil, ResponseInfo{}, nil, configError("WithIdempotencyKey", "", "option.WithIdempotencyKey is refused on a GET: only a write is keyed")
+		return nil, ResponseInfo{}, nil, configError("WithIdempotencyKey", "", "option.WithIdempotencyKey (idempotency_key) is refused on a GET: only a write is keyed")
 	}
 	res, info, err := r.core.send(ctx, &sendSpec{api: apiV1, op: op, method: spec.method, url: url, credential: credentials.KindAPIKey, policy: spec.retryPolicy,
 		header: header, body: body, empty: spec.shape == "empty", settings: settings})
@@ -183,6 +184,15 @@ func readPage[T any](op string, res *transport.Result) (items []T, cursor string
 	return items, cursor, env.Total, env.Meta, nil
 }
 
+// callMaxWait is the longest wait a call takes before a retry or a next page: its own option, else the client's, else the default (zero).
+func callMaxWait(c *core, opts []option.RequestOption) time.Duration {
+	s, err := c.settings(opts)
+	if err != nil {
+		return 0
+	}
+	return s.maxRetryWait
+}
+
 func callPage[T any](ctx context.Context, r *runner, op string, path []string, params any, opts []option.RequestOption) (*Page[T], error) {
 	res, info, _, err := r.exec(ctx, op, path, params, opts)
 	if err != nil {
@@ -194,7 +204,7 @@ func callPage[T any](ctx context.Context, r *runner, op string, path []string, p
 	}
 	page := &Page[T]{Data: items, NextCursor: cursor, Total: total, Info: info}
 	page.next = func(ctx context.Context) (*Page[T], error) {
-		if err := r.core.pace(ctx, op, info); err != nil {
+		if err := r.core.pace(ctx, op, info, callMaxWait(r.core, opts)); err != nil {
 			return nil, err
 		}
 		again, err := withCursor(params, cursor)
@@ -224,7 +234,7 @@ func callMetaPage[T, M any](ctx context.Context, r *runner, op string, path []st
 		page.Meta = &m
 	}
 	page.next = func(ctx context.Context) (*MetaPage[T, M], error) {
-		if err := r.core.pace(ctx, op, info); err != nil {
+		if err := r.core.pace(ctx, op, info, callMaxWait(r.core, opts)); err != nil {
 			return nil, err
 		}
 		again, err := withCursor(params, cursor)

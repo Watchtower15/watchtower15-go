@@ -24,7 +24,7 @@ func (c *core) settings(opts []option.RequestOption) (*callSettings, error) {
 // settingsFor is settings, with the idempotency key checked as D12 says (1 to 255 visible ASCII, a *ConfigError) or left as given for the ingest publishers, which
 // check it by their own rule (1 to 100 characters, no space, an *InvalidPayloadError).
 func (c *core) settingsFor(opts []option.RequestOption, checkKey bool) (*callSettings, error) {
-	s := &callSettings{timeout: c.timeout, retries: c.maxRetries}
+	s := &callSettings{timeout: c.timeout, retries: c.maxRetries, maxRetryWait: c.maxRetryWait}
 	if len(opts) == 0 {
 		return s, nil
 	}
@@ -52,12 +52,14 @@ func (c *core) settingsFor(opts []option.RequestOption, checkKey bool) (*callSet
 	}
 	if cfg.IdempotencyKey != "" {
 		if checkKey && !visibleASCII(cfg.IdempotencyKey, 255) {
-			return nil, configError("WithIdempotencyKey", "", "the idempotency key must be 1 to 255 visible ASCII characters")
+			return nil, configError("WithIdempotencyKey", "", "the idempotency key (idempotency_key) must be 1 to 255 visible ASCII characters")
 		}
 		s.idempotencyKey = cfg.IdempotencyKey
 	}
 	s.into = cfg.ResponseInto
-	s.maxRetryWait = cfg.MaxRetryWait
+	if cfg.MaxRetryWait > 0 {
+		s.maxRetryWait = cfg.MaxRetryWait
+	}
 	return s, nil
 }
 

@@ -117,6 +117,12 @@ func WithMaxRetries(n int) RequestOption {
 	})
 }
 
+// WithMaxRetryWait sets the longest wait before a retry that a call takes (default 60 seconds): a longer wait is not taken and the answer returns at once. It is a client
+// or a call option.
+func WithMaxRetryWait(d time.Duration) RequestOption {
+	return call("WithMaxRetryWait", func(c *requestconfig.RequestConfig) { c.MaxRetryWait = d })
+}
+
 // WithLogger sets the logger the SDK's own records go to (default: discarded). Each record carries wt15_sdk=true. A client option.
 func WithLogger(l *slog.Logger) RequestOption {
 	return client("WithLogger", func(c *requestconfig.RequestConfig) { c.Logger = l })

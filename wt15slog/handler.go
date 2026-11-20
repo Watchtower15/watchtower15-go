@@ -155,7 +155,7 @@ func (h *Handler) Handle(_ context.Context, r slog.Record) error {
 	}
 	line := watchtower15.LogLine{Message: message, LogLevel: levelOf(r.Level), StreamName: stream}
 	if !r.Time.IsZero() {
-		line.LoggedAt = r.Time
+		line.LoggedAtUnixMilli = r.Time.UnixMilli()
 	}
 	h.sh.enqueue(line)
 	return nil

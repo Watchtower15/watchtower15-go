@@ -92,7 +92,7 @@ func (c *Client) Request(ctx context.Context, method, path string, params map[st
 		}
 		header.Set("Idempotency-Key", key)
 	} else if settings.idempotencyKey != "" {
-		return nil, configError("WithIdempotencyKey", "", "option.WithIdempotencyKey is refused on a "+verb+": only a POST, a PUT and a DELETE are keyed")
+		return nil, configError("WithIdempotencyKey", "", "option.WithIdempotencyKey (idempotency_key) is refused on a "+verb+": only a POST, a PUT and a DELETE are keyed")
 	}
 	policy := policyConnectOnly
 	switch {

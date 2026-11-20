@@ -55,6 +55,7 @@ type core struct {
 	userAgent      string
 	appInfo        string
 	framework      string
+	maxRetryWait   time.Duration
 	// randFloat replaces the random source of the retry jitter in tests.
 	randFloat func() float64
 }
@@ -143,6 +144,7 @@ func newCore(cfg *requestconfig.RequestConfig) (*core, error) {
 		userAgent:      useragent.Build(Version, runtime.Version(), framework, cfg.AppInfo),
 		appInfo:        cfg.AppInfo,
 		framework:      framework,
+		maxRetryWait:   cfg.MaxRetryWait,
 	}, nil
 }
 

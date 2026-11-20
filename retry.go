@@ -166,6 +166,11 @@ func (c *core) noteDeprecation(op string, h http.Header) {
 func newResponseInfo(res *transport.Result, op string) ResponseInfo {
 	info := ResponseInfo{StatusCode: res.Status, Header: res.Header.Clone(), RequestID: res.Header.Get("X-Request-Id"), Operation: op, Body: res.Body,
 		Replayed: strings.EqualFold(res.Header.Get("Idempotent-Replayed"), "true")}
+	if info.RequestID == "" {
+		if m := problemShape(res.Body); m != nil {
+			info.RequestID = str(m, "request_id")
+		}
+	}
 	if limit, err := strconv.ParseInt(strings.TrimSpace(res.Header.Get("X-RateLimit-Limit")), 10, 64); err == nil {
 		rl := &RateLimit{Limit: limit}
 		if n, err := strconv.ParseInt(strings.TrimSpace(res.Header.Get("X-RateLimit-Remaining")), 10, 64); err == nil {

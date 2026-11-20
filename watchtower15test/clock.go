@@ -5,6 +5,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/watchtower15/watchtower15-go/internal/breaker"
 	"github.com/watchtower15/watchtower15-go/internal/requestconfig"
 	"github.com/watchtower15/watchtower15-go/option"
 )
@@ -25,6 +26,10 @@ func WithClock(c Clock) option.RequestOption {
 		return nil
 	})
 }
+
+// ResetLogBreakers forgets every log stop and hold of the process: the log handler's breaker is per process and token, so a test that builds many clients on the same fake
+// token calls it between them.
+func ResetLogBreakers() { breaker.Process().Reset() }
 
 // FakeClock is a Clock a test moves: Sleep records each wait, moves Now by it and returns at once.
 type FakeClock struct {

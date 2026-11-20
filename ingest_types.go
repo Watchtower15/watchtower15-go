@@ -54,8 +54,11 @@ type LogLine struct {
 	// LogSource names the log source by uuid when the token's source is not the only one.
 	LogSource string `json:"log_source,omitempty"`
 
-	// LoggedAt is when the line was logged.
+	// LoggedAt is when the line was logged, written in UTC as 2006-01-02T15:04:05.000Z.
 	LoggedAt time.Time `json:"logged_at,omitzero"`
+
+	// LoggedAtUnixMilli, when not zero, is written as logged_at in epoch milliseconds in place of LoggedAt: the form the slog handler sends.
+	LoggedAtUnixMilli int64 `json:"-"`
 
 	// Message is the line's text.
 	Message string `json:"message"`
@@ -70,7 +73,7 @@ type LogLine struct {
 type logLineWire struct {
 	LogLevel   LogLevel `json:"log_level,omitempty"`
 	LogSource  string   `json:"log_source,omitempty"`
-	LoggedAt   string   `json:"logged_at,omitempty"`
+	LoggedAt   any      `json:"logged_at,omitempty"`
 	Message    string   `json:"message"`
 	RawLine    string   `json:"raw_line,omitempty"`
 	StreamName string   `json:"stream_name,omitempty"`
@@ -82,7 +85,10 @@ const logTime = "2006-01-02T15:04:05.000Z"
 // MarshalJSON writes the line with logged_at in UTC.
 func (l LogLine) MarshalJSON() ([]byte, error) {
 	w := logLineWire{LogLevel: l.LogLevel, LogSource: l.LogSource, Message: l.Message, RawLine: l.RawLine, StreamName: l.StreamName}
-	if !l.LoggedAt.IsZero() {
+	switch {
+	case l.LoggedAtUnixMilli != 0:
+		w.LoggedAt = l.LoggedAtUnixMilli
+	case !l.LoggedAt.IsZero():
 		w.LoggedAt = l.LoggedAt.UTC().Format(logTime)
 	}
 	return marshalLiteral(w)
