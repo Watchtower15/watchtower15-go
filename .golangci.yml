@@ -36,3 +36,8 @@ linters:
   exclusions:
     # Generated files are skipped by their "Code generated ... DO NOT EDIT." header.
     generated: lax
+    rules:
+      # The tests hold well-formed fake credentials, which gosec reads as hardcoded ones.
+      - path: _test\.go
+        linters:
+          - gosec

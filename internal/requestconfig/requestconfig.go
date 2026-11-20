@@ -1,11 +1,11 @@
-// Package requestconfig holds the resolved configuration of a client or a call, and the types that both the root package and
+// Package requestconfig holds the resolved configuration of a client or of a call, and the types that both the root package and
 // package option name, so that option never imports the root (D2).
 package requestconfig
 
 import (
 	"context"
+	"log/slog"
 	"net/http"
-	"net/http/httptrace"
 	"time"
 )
 
@@ -16,6 +16,27 @@ type Clock interface {
 	// Sleep waits for d, or returns the context's error when the context ends first.
 	Sleep(ctx context.Context, d time.Duration) error
 }
+
+type realClock struct{}
+
+func (realClock) Now() time.Time { return time.Now() }
+
+func (realClock) Sleep(ctx context.Context, d time.Duration) error {
+	if d <= 0 {
+		return ctx.Err()
+	}
+	t := time.NewTimer(d)
+	defer t.Stop()
+	select {
+	case <-ctx.Done():
+		return ctx.Err()
+	case <-t.C:
+		return nil
+	}
+}
+
+// RealClock returns the clock that reads time.Now and waits on a time.Timer.
+func RealClock() Clock { return realClock{} }
 
 // RateLimit is what the X-RateLimit-* headers of an answer say.
 type RateLimit struct {
@@ -53,20 +74,77 @@ type ResponseInfo struct {
 	Body []byte
 }
 
-// RequestConfig is the resolved configuration: what the options set, applied in order.
+// RequestConfig is the resolved configuration: what the options set, applied in order. A zero field was not given.
 type RequestConfig struct {
-	// Apply is the set of settings the options changed; the root package reads them.
-	Settings map[string]any
+	// APIKey, MetricsToken and LogsToken are the credentials as given, untrimmed and unchecked until a client is built.
+	APIKey       string
+	MetricsToken string
+	LogsToken    string
 
-	// Clock is the clock the SDK reads, the real one by default.
+	// MetricsTokenFunc resolves the metric source token when a push is sent.
+	MetricsTokenFunc func(context.Context) (string, error)
+
+	// APIURL and IngestURL are the base URLs as given.
+	APIURL    string
+	IngestURL string
+
+	// RequestTimeout is the time one attempt may take; ConnectTimeout the time to connect.
+	RequestTimeout time.Duration
+	ConnectTimeout time.Duration
+
+	// MaxRetries is the number of retries after the first attempt; MaxRetriesSet tells it was given (a zero is a value).
+	MaxRetries    int
+	MaxRetriesSet bool
+
+	// HTTPClient is the caller's client, copied when the client is built.
+	HTTPClient *http.Client
+
+	// Logger receives the SDK's own records.
+	Logger *slog.Logger
+
+	// AppInfo is the application's name/version for the User-Agent.
+	AppInfo string
+
+	// Framework and FrameworkVersion name an integration for the User-Agent.
+	Framework        string
+	FrameworkVersion string
+
+	// Clock replaces the real clock.
 	Clock Clock
 
-	// Trace is the client trace a call sends with, when one is set.
-	Trace *httptrace.ClientTrace
+	// IdempotencyKey is a call's own key.
+	IdempotencyKey string
+
+	// ResponseInto receives the raw side of the call's answer.
+	ResponseInto *ResponseInfo
+
+	// RequestTimeoutSet and ConnectTimeoutSet tell the timeouts were given.
+	RequestTimeoutSet bool
+	ConnectTimeoutSet bool
 }
 
-// RequestOption is one option: a function applied to the configuration. Client-only options are refused on a call.
-type RequestOption interface {
-	// Apply changes the configuration; onCall is true when the option was given to a call.
-	Apply(cfg *RequestConfig, onCall bool) error
+// RequestOption is one option of a client or of a call: a name, whether only a client takes it, and what it changes.
+type RequestOption struct {
+	name       string
+	clientOnly bool
+	apply      func(*RequestConfig) error
+}
+
+// NewOption makes an option; the root and option packages are its only callers.
+func NewOption(name string, clientOnly bool, apply func(*RequestConfig) error) RequestOption {
+	return RequestOption{name: name, clientOnly: clientOnly, apply: apply}
+}
+
+// Name is the option's function name, as the errors name it.
+func (o RequestOption) Name() string { return o.name }
+
+// ClientOnly reports whether a call refuses the option.
+func (o RequestOption) ClientOnly() bool { return o.clientOnly }
+
+// Apply changes the configuration.
+func (o RequestOption) Apply(cfg *RequestConfig) error {
+	if o.apply == nil {
+		return nil
+	}
+	return o.apply(cfg)
 }

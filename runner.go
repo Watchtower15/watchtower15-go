@@ -4,11 +4,17 @@ import (
 	"context"
 	"iter"
 
+	"github.com/watchtower15/watchtower15-go/internal/requestconfig"
 	"github.com/watchtower15/watchtower15-go/option"
 )
 
 // runner executes an operation of the table for the client that owns it.
-type runner struct{}
+type runner struct {
+	core *core
+}
+
+// newRequestConfig is the configuration a client starts from: nothing given.
+func newRequestConfig() *requestconfig.RequestConfig { return &requestconfig.RequestConfig{} }
 
 func call[R any](ctx context.Context, r *runner, op string, path []string, params any, opts []option.RequestOption) (R, error) {
 	panic("not implemented")
