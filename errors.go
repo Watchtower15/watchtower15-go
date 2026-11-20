@@ -62,3 +62,26 @@ func (e *ConnectionError) Unwrap() error { return e.err }
 
 // Is reports whether target is ErrConnection.
 func (e *ConnectionError) Is(target error) bool { return target == ErrConnection }
+
+// ErrInvalidPayload is the kind of every *InvalidPayloadError.
+var ErrInvalidPayload = errors.New("watchtower15: invalid payload")
+
+// InvalidPayloadError is a refusal of a push before anything is sent: an item over its cap, a metric with neither a name nor a uuid, a line that is not text.
+type InvalidPayloadError struct {
+	// Index is the position of the offending item in the slice given, -1 when it is not about one item.
+	Index int
+
+	// Reason says what is wrong.
+	Reason string
+}
+
+// Error returns the message.
+func (e *InvalidPayloadError) Error() string {
+	if e.Index >= 0 {
+		return fmt.Sprintf("watchtower15: item %d: %s", e.Index, e.Reason)
+	}
+	return "watchtower15: " + e.Reason
+}
+
+// Is reports whether target is ErrInvalidPayload.
+func (e *InvalidPayloadError) Is(target error) bool { return target == ErrInvalidPayload }
