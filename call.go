@@ -11,6 +11,7 @@ import (
 type callSettings struct {
 	timeout        time.Duration
 	retries        int
+	maxRetryWait   time.Duration
 	idempotencyKey string
 	into           *ResponseInfo
 }
@@ -56,6 +57,7 @@ func (c *core) settingsFor(opts []option.RequestOption, checkKey bool) (*callSet
 		s.idempotencyKey = cfg.IdempotencyKey
 	}
 	s.into = cfg.ResponseInto
+	s.maxRetryWait = cfg.MaxRetryWait
 	return s, nil
 }
 

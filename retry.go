@@ -88,6 +88,9 @@ func retryStatus(policy string, res *transport.Result) bool {
 func (c *core) send(ctx context.Context, s *sendSpec) (*transport.Result, ResponseInfo, error) {
 	req := &request{op: s.op, method: s.method, url: s.url, header: s.header, body: s.body}
 	maxWait := time.Duration(house().Retry.MaxRetryWaitS) * time.Second
+	if s.settings.maxRetryWait > 0 {
+		maxWait = s.settings.maxRetryWait
+	}
 	for attempt := 1; ; attempt++ {
 		bearer, err := c.credential(ctx, s.credential)
 		if err != nil {

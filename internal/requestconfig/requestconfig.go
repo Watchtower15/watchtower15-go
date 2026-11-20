@@ -118,6 +118,9 @@ type RequestConfig struct {
 	// ResponseInto receives the raw side of the call's answer.
 	ResponseInto *ResponseInfo
 
+	// MaxRetryWait is the longest wait before a retry that a call takes: a longer one is not taken and the answer returns at once; zero means the default (60 seconds).
+	MaxRetryWait time.Duration
+
 	// RequestTimeoutSet and ConnectTimeoutSet tell the timeouts were given.
 	RequestTimeoutSet bool
 	ConnectTimeoutSet bool
