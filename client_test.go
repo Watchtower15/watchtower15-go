@@ -63,6 +63,11 @@ func TestC1NoCredentialBuildsAndEachCallIsRefused(t *testing.T) {
 	} else {
 		_ = asConfigError(t, err)
 	}
+	if _, err := c.Ingest.Logs.Push(context.Background(), []LogLine{{Message: "m"}}); err == nil || !strings.Contains(err.Error(), "WithLogsToken") || !strings.Contains(err.Error(), "WT15_LOGS_TOKEN") {
+		t.Fatalf("a log push with no token: %v", err)
+	} else {
+		_ = asConfigError(t, err)
+	}
 	for _, tc := range cases {
 		_, err := c.core.credential(context.Background(), tc.kind)
 		ce := asConfigError(t, err)
