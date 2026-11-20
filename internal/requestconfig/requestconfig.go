@@ -38,6 +38,19 @@ func (realClock) Sleep(ctx context.Context, d time.Duration) error {
 // RealClock returns the clock that reads time.Now and waits on a time.Timer.
 func RealClock() Clock { return realClock{} }
 
+type operationKey struct{}
+
+// WithOperation returns a context that carries the id of the operation being sent, which a test transport reads to tell the calls apart.
+func WithOperation(ctx context.Context, op string) context.Context {
+	return context.WithValue(ctx, operationKey{}, op)
+}
+
+// OperationFrom reads the operation id a request's context carries, "" when it has none.
+func OperationFrom(ctx context.Context) string {
+	op, _ := ctx.Value(operationKey{}).(string)
+	return op
+}
+
 // RateLimit is what the X-RateLimit-* headers of an answer say.
 type RateLimit struct {
 	// Limit is X-RateLimit-Limit.

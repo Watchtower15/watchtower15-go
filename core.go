@@ -309,7 +309,7 @@ func (c *core) attempt(ctx context.Context, req *request, bearer string, timeout
 	if bearer != "" {
 		h.Set("Authorization", "Bearer "+bearer)
 	}
-	res, err := transport.Do(ctx, c.httpClient, req.method, req.url, h, req.body, timeout)
+	res, err := transport.Do(requestconfig.WithOperation(ctx, req.op), c.httpClient, req.method, req.url, h, req.body, timeout)
 	if err != nil {
 		var te *transport.Error
 		if errors.As(err, &te) {
