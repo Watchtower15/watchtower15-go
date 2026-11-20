@@ -2,9 +2,18 @@ package watchtower15
 
 import (
 	"context"
+	"crypto/rand"
+	"encoding/json"
+	"fmt"
 	"iter"
+	"net/http"
+	"reflect"
+	"strings"
 
+	"github.com/watchtower15/watchtower15-go/internal/credentials"
+	"github.com/watchtower15/watchtower15-go/internal/query"
 	"github.com/watchtower15/watchtower15-go/internal/requestconfig"
+	"github.com/watchtower15/watchtower15-go/internal/transport"
 	"github.com/watchtower15/watchtower15-go/option"
 )
 
@@ -16,8 +25,137 @@ type runner struct {
 // newRequestConfig is the configuration a client starts from: nothing given.
 func newRequestConfig() *requestconfig.RequestConfig { return &requestconfig.RequestConfig{} }
 
+// newUUID makes a version 4 UUID, the Idempotency-Key a write is sent with when the caller gave none.
+func newUUID() (string, error) {
+	var b [16]byte
+	if _, err := rand.Read(b[:]); err != nil {
+		return "", err
+	}
+	b[6] = b[6]&0x0f | 0x40
+	b[8] = b[8]&0x3f | 0x80
+	return fmt.Sprintf("%x-%x-%x-%x-%x", b[0:4], b[4:6], b[6:8], b[8:10], b[10:]), nil
+}
+
+// expand fills a path template's {placeholders} with the values, in order, each percent-encoded; an empty value is refused, naming the parameter.
+func expand(tmpl string, names, values []string) (string, error) {
+	if len(names) != len(values) {
+		return "", configError("", "", fmt.Sprintf("the path %s takes %d value(s), %d given", tmpl, len(names), len(values)))
+	}
+	path := tmpl
+	for i, n := range names {
+		if values[i] == "" {
+			return "", configError("", "", "the path parameter "+n+" must not be empty")
+		}
+		path = strings.ReplaceAll(path, "{"+n+"}", query.Escape(values[i]))
+	}
+	return path, nil
+}
+
+// exec sends the operation of the table with the given path values, params and options and answers the raw result.
+func (r *runner) exec(ctx context.Context, op string, pathValues []string, params any, opts []option.RequestOption) (*transport.Result, ResponseInfo, *operationSpec, error) {
+	spec, ok := operationTable[op]
+	if !ok {
+		return nil, ResponseInfo{}, nil, configError("", "", "the operation "+op+" is not in the SDK's table")
+	}
+	settings, err := r.core.settings(opts)
+	if err != nil {
+		return nil, ResponseInfo{}, nil, err
+	}
+	path, err := expand(spec.path, spec.pathParams, pathValues)
+	if err != nil {
+		return nil, ResponseInfo{}, nil, err
+	}
+	pairs, err := queryPairs(params)
+	if err != nil {
+		return nil, ResponseInfo{}, nil, err
+	}
+	url := r.core.apiURL + path
+	if q := query.Encode(pairs); q != "" {
+		url += "?" + q
+	}
+	header := http.Header{}
+	var body []byte
+	if spec.hasBody {
+		body, err = encodeBody(params)
+		if err != nil {
+			return nil, ResponseInfo{}, nil, err
+		}
+		header.Set("Content-Type", "application/json")
+	}
+	if spec.method != http.MethodGet {
+		key := settings.idempotencyKey
+		if key == "" {
+			if key, err = newUUID(); err != nil {
+				return nil, ResponseInfo{}, nil, fmt.Errorf("watchtower15: making an idempotency key: %w", err)
+			}
+		}
+		header.Set("Idempotency-Key", key)
+	} else if settings.idempotencyKey != "" {
+		return nil, ResponseInfo{}, nil, configError("WithIdempotencyKey", "", "option.WithIdempotencyKey is refused on a GET: only a write is keyed")
+	}
+	res, info, err := r.core.send(ctx, &sendSpec{api: apiV1, op: op, method: spec.method, url: url, credential: credentials.KindAPIKey, policy: spec.retryPolicy,
+		header: header, body: body, empty: spec.shape == "empty", settings: settings})
+	if err != nil {
+		return nil, info, &spec, err
+	}
+	return res, info, &spec, nil
+}
+
+// encodeBody writes the Params as the request's JSON body: a nil params, or one with no field given, is {}.
+func encodeBody(params any) ([]byte, error) {
+	v := reflect.ValueOf(params)
+	if !v.IsValid() || (v.Kind() == reflect.Pointer && v.IsNil()) {
+		return []byte("{}"), nil
+	}
+	b, err := json.Marshal(params)
+	if err != nil {
+		return nil, configError("", "", "the parameters do not encode: "+err.Error())
+	}
+	return b, nil
+}
+
+// unexpected is the error of an answer that is a success by status and shape but does not hold what the operation promises.
+func unexpected(op string, status int, why string) *Error {
+	return &Error{StatusCode: status, Operation: op, kind: "unexpected_response", msg: "watchtower15: " + op + ": " + why}
+}
+
+// decodeData decodes the envelope's data member into R; a missing or null data, or one that does not decode, is an unexpected response.
+func decodeData[R any](op string, res *transport.Result) (R, error) {
+	var zero R
+	var env struct {
+		Data json.RawMessage `json:"data"`
+	}
+	if err := json.Unmarshal(res.Body, &env); err != nil {
+		return zero, unexpected(op, res.Status, "the answer does not decode: "+err.Error())
+	}
+	if len(env.Data) == 0 || string(env.Data) == "null" {
+		return zero, unexpected(op, res.Status, "the answer holds no data")
+	}
+	var out R
+	if err := json.Unmarshal(env.Data, &out); err != nil {
+		return zero, unexpected(op, res.Status, "the answer does not decode: "+err.Error())
+	}
+	return out, nil
+}
+
 func call[R any](ctx context.Context, r *runner, op string, path []string, params any, opts []option.RequestOption) (R, error) {
-	panic("not implemented")
+	var zero R
+	res, _, _, err := r.exec(ctx, op, path, params, opts)
+	if err != nil {
+		return zero, err
+	}
+	return decodeData[R](op, res)
+}
+
+func callEmpty(ctx context.Context, r *runner, op string, path []string, params any, opts []option.RequestOption) error {
+	res, _, _, err := r.exec(ctx, op, path, params, opts)
+	if err != nil {
+		return err
+	}
+	if res.Status != http.StatusNoContent || len(res.Body) != 0 {
+		return unexpected(op, res.Status, fmt.Sprintf("an empty answer was expected (HTTP %d)", res.Status))
+	}
+	return nil
 }
 
 func callPage[T any](ctx context.Context, r *runner, op string, path []string, params any, opts []option.RequestOption) (*Page[T], error) {
@@ -25,10 +163,6 @@ func callPage[T any](ctx context.Context, r *runner, op string, path []string, p
 }
 
 func callMetaPage[T, M any](ctx context.Context, r *runner, op string, path []string, params any, opts []option.RequestOption) (*MetaPage[T, M], error) {
-	panic("not implemented")
-}
-
-func callEmpty(ctx context.Context, r *runner, op string, path []string, params any, opts []option.RequestOption) error {
 	panic("not implemented")
 }
 
