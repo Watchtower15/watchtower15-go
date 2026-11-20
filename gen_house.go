@@ -63,3 +63,12 @@ const (
 
 	LogLevelEmergency LogLevel = "emergency"
 )
+
+// rejectionReasons lists every reason a metric push can reject a point for, in the IR's order.
+var rejectionReasons = []RejectionReason{RejectionReasonAmbiguousIdentifier, RejectionReasonBadMetricKey, RejectionReasonBadMetricType, RejectionReasonFutureTimestamp, RejectionReasonMetricAwaitingApproval, RejectionReasonMetricCreateBusy, RejectionReasonMetricKeyDeleted, RejectionReasonMissingIdempotencyKey, RejectionReasonNegativeOnCountMetric, RejectionReasonNonNumeric, RejectionReasonOverBackfillBudget, RejectionReasonOverMetricCap, RejectionReasonOverPointRate, RejectionReasonTooOld, RejectionReasonUnknownMetricUUID}
+
+// logLevels lists the levels of a log line, in the IR's order.
+var logLevels = []LogLevel{LogLevelDebug, LogLevelInfo, LogLevelNotice, LogLevelWarning, LogLevelError, LogLevelCritical, LogLevelAlert, LogLevelEmergency}
+
+// metricTypes lists the types of a metric, in the IR's order.
+var metricTypes = []MetricType{MetricTypeCount, MetricTypeLevel}

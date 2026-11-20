@@ -37,8 +37,10 @@ type recorder struct {
 	reqs []reqRecord
 }
 
+// add records the request and puts its body back, so a handler can read it too.
 func (r *recorder) add(req *http.Request) {
 	b, _ := io.ReadAll(req.Body)
+	req.Body = io.NopCloser(bytes.NewReader(b))
 	r.mu.Lock()
 	r.reqs = append(r.reqs, reqRecord{req.Method, req.Header.Clone(), string(b), req.URL.RawQuery})
 	r.mu.Unlock()

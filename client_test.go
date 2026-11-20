@@ -58,6 +58,11 @@ func TestC1NoCredentialBuildsAndEachCallIsRefused(t *testing.T) {
 	} else {
 		_ = asConfigError(t, err)
 	}
+	if _, err := c.Ingest.Metrics.Push(context.Background(), []MetricPoint{{Metric: "m", MetricType: MetricTypeCount}}); err == nil || !strings.Contains(err.Error(), "WithMetricsToken") || !strings.Contains(err.Error(), "WT15_METRICS_TOKEN") {
+		t.Fatalf("a metric push with no token: %v", err)
+	} else {
+		_ = asConfigError(t, err)
+	}
 	for _, tc := range cases {
 		_, err := c.core.credential(context.Background(), tc.kind)
 		ce := asConfigError(t, err)

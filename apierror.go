@@ -198,6 +198,9 @@ type Error struct {
 	// Scan is the last poll's scan on ErrWaiterTimeout, nil otherwise.
 	Scan *ScansView
 
+	// Partial holds what the chunks before the failing one of a push got through, nil when none did.
+	Partial *IngestResult
+
 	kind string
 	msg  string
 }

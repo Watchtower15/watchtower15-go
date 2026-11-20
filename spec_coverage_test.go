@@ -33,9 +33,20 @@ type irEnum struct {
 	Values   []irEnumValue `json:"values"`
 }
 
+type irProperty struct {
+	Name string `json:"name"`
+}
+
+type irModel struct {
+	Name       string       `json:"name"`
+	Document   string       `json:"document"`
+	Properties []irProperty `json:"properties"`
+}
+
 type irFile struct {
-	Operations []irOp   `json:"operations"`
-	Enums      []irEnum `json:"enums"`
+	Operations []irOp    `json:"operations"`
+	Enums      []irEnum  `json:"enums"`
+	Models     []irModel `json:"models"`
 }
 
 // ingestPublishers maps each ingest operation to the publisher that serves it; a new ingest operation is missing from it, which fails the test.
@@ -47,6 +58,7 @@ var ingestPublishers = map[string]string{
 
 type coverageInput struct {
 	ops         []irOp
+	models      []irModel
 	enums       []irEnum
 	lock        map[string]string
 	table       map[string]operationSpec
@@ -242,7 +254,95 @@ func coverageProblems(in coverageInput) []string {
 	if in.specVersion != in.pinned {
 		problems = append(problems, "SpecVersion "+in.specVersion+" is not the spec's info.version "+in.pinned)
 	}
+	problems = append(problems, ingestProblems(in)...)
 	sort.Strings(problems)
+	return problems
+}
+
+// wireNames lists the json names of a struct's fields, nested structs and slices of them included, by path from the model's own level.
+func wireNames(t reflect.Type) map[string]bool {
+	for t.Kind() == reflect.Pointer || t.Kind() == reflect.Slice {
+		t = t.Elem()
+	}
+	names := map[string]bool{}
+	if t.Kind() != reflect.Struct {
+		return names
+	}
+	for i := 0; i < t.NumField(); i++ {
+		name := strings.Split(t.Field(i).Tag.Get("json"), ",")[0]
+		if name != "" && name != "-" {
+			names[name] = true
+		}
+	}
+	return names
+}
+
+// ingestProblems holds the hand-written ingest types to the IR's models by wire name, and the publishers to the three ingest operations: a property the spec adds fails.
+func ingestProblems(in coverageInput) []string {
+	var problems []string
+	props := map[string][]string{}
+	for _, m := range in.models {
+		if m.Document == "ingest" {
+			for _, p := range m.Properties {
+				props[m.Name] = append(props[m.Name], p.Name)
+			}
+		}
+	}
+	direct := map[string]reflect.Type{
+		"MetricPoint":                         reflect.TypeFor[MetricPoint](),
+		"LogLine":                             reflect.TypeFor[LogLine](),
+		"MetricSourcesMetricsList":            reflect.TypeFor[MetricSourceListing](),
+		"MetricSourcesMetricsListLimits":      reflect.TypeFor[MetricSourceLimits](),
+		"MetricSourcesMetricsListMetricsItem": reflect.TypeFor[SourceMetric](),
+	}
+	for model, typ := range direct {
+		have := wireNames(typ)
+		if _, ok := props[model]; !ok {
+			problems = append(problems, "the IR has no ingest model "+model)
+			continue
+		}
+		for _, p := range props[model] {
+			if !have[p] {
+				problems = append(problems, typ.Name()+" lacks the property "+p+" of the IR's "+model)
+			}
+		}
+	}
+	// IngestResult folds the answers of the chunks, so its fields are mapped by name, and every property must be in the map
+	fold := map[string]string{"accepted": "Accepted", "batch_id": "BatchIDs", "points": "Count", "lines": "Count", "rejected": "Rejected"}
+	rt := reflect.TypeFor[IngestResult]()
+	for _, model := range []string{"MetricSourcesIngest", "LogSourcesIngest"} {
+		for _, p := range props[model] {
+			field, ok := fold[p]
+			if !ok {
+				problems = append(problems, "IngestResult has no field for the property "+p+" of the IR's "+model)
+			} else if _, has := rt.FieldByName(field); !has {
+				problems = append(problems, "IngestResult lacks the field "+field+" for the property "+p)
+			}
+		}
+	}
+	reasons := map[string]bool{}
+	for _, r := range rejectionReasons {
+		reasons[string(r)] = true
+	}
+	for _, p := range props["MetricSourcesIngestRejected"] {
+		if !reasons[p] {
+			problems = append(problems, "rejectionReasons lacks "+p+" of the IR's MetricSourcesIngestRejected")
+		}
+	}
+	// the three ingest operations are served by the publishers, found by reflection
+	for id, name := range in.publishers {
+		area, method, _ := strings.Cut(name, ".")
+		holder := reflect.ValueOf(in.client).Elem().FieldByName(area)
+		if !holder.IsValid() {
+			problems = append(problems, "the ingest operation "+id+" has no publisher group "+area)
+			continue
+		}
+		group, sub, _ := strings.Cut(method, ".")
+		pub := holder.Elem().FieldByName(group)
+		if !pub.IsValid() || !pub.MethodByName(sub).IsValid() {
+			problems = append(problems, "the ingest operation "+id+" has no publisher method "+name)
+		}
+	}
 	return problems
 }
 
@@ -288,7 +388,11 @@ func loadCoverage(t *testing.T) coverageInput {
 			table[id] = row
 		}
 	}
-	return coverageInput{ops: ir.Operations, enums: ir.Enums, lock: lock.Operations, table: table, client: &Client{}, publishers: ingestPublishers, fixtures: "fixtures/v1",
+	client, err := NewClient()
+	if err != nil {
+		t.Fatal(err)
+	}
+	return coverageInput{ops: ir.Operations, models: ir.Models, enums: ir.Enums, lock: lock.Operations, table: table, client: client, publishers: ingestPublishers, fixtures: "fixtures/v1",
 		specVersion: SpecVersion, pinned: spec.Info.Version}
 }
 
@@ -357,6 +461,16 @@ func TestG10CoverageFails(t *testing.T) {
 	}
 	if p := coverageProblems(broken); len(p) != 1 || !strings.Contains(p[0], "public.gone.view") {
 		t.Fatalf("a lock name the spec lacks: %v", p)
+	}
+	broken = in
+	broken.models = append([]irModel(nil), in.models...)
+	for i, m := range broken.models {
+		if m.Name == "MetricPoint" && m.Document == "ingest" {
+			broken.models[i].Properties = append(append([]irProperty(nil), m.Properties...), irProperty{Name: "brand_new"})
+		}
+	}
+	if p := coverageProblems(broken); len(p) != 1 || !strings.Contains(p[0], "brand_new") {
+		t.Fatalf("a property the spec adds to MetricPoint: %v", p)
 	}
 	broken = in
 	broken.pinned = "9.9.9"

@@ -27,6 +27,9 @@ func init() {
 type Client struct {
 	APIServices
 
+	// Ingest holds the publishers of the ingest endpoints.
+	Ingest *IngestServices
+
 	core   *core
 	runner *runner
 }
@@ -46,6 +49,7 @@ func NewClient(opts ...option.RequestOption) (*Client, error) {
 	}
 	client := &Client{core: c, runner: &runner{core: c}}
 	client.APIServices = newAPIServices(client.runner)
+	client.Ingest = &IngestServices{Metrics: &MetricsPublisher{c: c}, Logs: &LogsPublisher{c: c}}
 	return client, nil
 }
 

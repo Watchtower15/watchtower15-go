@@ -17,6 +17,12 @@ type callSettings struct {
 
 // settings applies a call's options over the client's bounds. An option only a client takes is refused, naming it, before anything is sent.
 func (c *core) settings(opts []option.RequestOption) (*callSettings, error) {
+	return c.settingsFor(opts, true)
+}
+
+// settingsFor is settings, with the idempotency key checked as D12 says (1 to 255 visible ASCII, a *ConfigError) or left as given for the ingest publishers, which
+// check it by their own rule (1 to 100 characters, no space, an *InvalidPayloadError).
+func (c *core) settingsFor(opts []option.RequestOption, checkKey bool) (*callSettings, error) {
 	s := &callSettings{timeout: c.timeout, retries: c.maxRetries}
 	if len(opts) == 0 {
 		return s, nil
@@ -44,7 +50,7 @@ func (c *core) settings(opts []option.RequestOption) (*callSettings, error) {
 		s.retries = cfg.MaxRetries
 	}
 	if cfg.IdempotencyKey != "" {
-		if !visibleASCII(cfg.IdempotencyKey, 255) {
+		if checkKey && !visibleASCII(cfg.IdempotencyKey, 255) {
 			return nil, configError("WithIdempotencyKey", "", "the idempotency key must be 1 to 255 visible ASCII characters")
 		}
 		s.idempotencyKey = cfg.IdempotencyKey
