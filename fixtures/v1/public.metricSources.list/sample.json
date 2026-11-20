@@ -1,0 +1,24 @@
+{
+ "data": [
+  {
+   "active": true,
+   "custom_metrics_count": 1,
+   "description": "x",
+   "has_ingest_token": true,
+   "health_status": "x",
+   "ingest_token_last_four": "x",
+   "last_received_at": 1795161600000,
+   "name": "x",
+   "slug": "x",
+   "source_type": "x",
+   "tags": [
+    {
+     "name": "x",
+     "uuid": "x"
+    }
+   ],
+   "uuid": "x"
+  }
+ ],
+ "next_cursor": null
+}

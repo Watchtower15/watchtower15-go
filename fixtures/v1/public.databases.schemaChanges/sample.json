@@ -1,0 +1,17 @@
+{
+ "data": [
+  {
+   "action": "x",
+   "details_unavailable": true,
+   "detected_at": 1795161600000,
+   "kind": "x",
+   "names": {
+    "k": "x"
+   },
+   "object_key": "x",
+   "previous_object_key": "x",
+   "schema_key": "x"
+  }
+ ],
+ "next_cursor": null
+}

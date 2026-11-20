@@ -1,0 +1,32 @@
+{
+ "data": [
+  {
+   "available": true,
+   "avg": 1.5,
+   "first_at": 1795161600000,
+   "last": 1.5,
+   "last_at": 1795161600000,
+   "max": 1.5,
+   "metric": {
+    "metric_key": "x",
+    "metric_type": "x",
+    "name": "x",
+    "unit": "x",
+    "uuid": "x"
+   },
+   "min": 1.5,
+   "p50": 1.5,
+   "p95": 1.5,
+   "reason": "x",
+   "sample_count": 1,
+   "sum": 1.5
+  }
+ ],
+ "meta": {
+  "window": {
+   "from": 1795161600000,
+   "to": 1795161600000
+  }
+ },
+ "next_cursor": null
+}

@@ -1,0 +1,61 @@
+{
+ "data": {
+  "acknowledged_at": 1795161600000,
+  "acknowledged_by": {
+   "name": "x"
+  },
+  "alarm_uuid": "x",
+  "change_detail": {
+   "k": {
+    "new": "x",
+    "old": "x"
+   }
+  },
+  "console_url": "x",
+  "entity": {
+   "name": {
+    "a": 1
+   },
+   "type": {
+    "a": 1
+   },
+   "uuid": {
+    "a": 1
+   }
+  },
+  "message": "x",
+  "metric_name": {
+   "a": 1
+  },
+  "notification_sent_at": 1795161600000,
+  "notifications": [
+   {
+    "channel": "x",
+    "sent_at": 1795161600000,
+    "status": "x"
+   }
+  ],
+  "parent_entity": {
+   "type": "x",
+   "uuid": "x"
+  },
+  "resolve_scan_uuid": "x",
+  "resolved_at": 1795161600000,
+  "resolved_by": {
+   "name": "x"
+  },
+  "resolved_by_system": true,
+  "rule_name": "x",
+  "rule_slug": {
+   "a": 1
+  },
+  "scan_type": {
+   "a": 1
+  },
+  "severity": "x",
+  "status": "x",
+  "trigger_scan_uuid": "x",
+  "triggered_at": 1795161600000,
+  "uuid": "x"
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "data": {
+  "apex": "x",
+  "authorised_at": 1795161600000,
+  "authorised_by": {
+   "name": "x",
+   "uuid": "x"
+  },
+  "check": {
+   "message": "x",
+   "result": "x"
+  },
+  "consecutive_absent": 1,
+  "covers": [
+   {
+    "name": "x",
+    "uuid": "x"
+   }
+  ],
+  "first_verified_at": 1795161600000,
+  "last_absent_at": 1795161600000,
+  "last_check_result": "x",
+  "last_checked_at": 1795161600000,
+  "lost_at": 1795161600000,
+  "recheck_until": 1795161600000,
+  "status": "x",
+  "terms_version": "x",
+  "txt_host": "x",
+  "txt_value": "x",
+  "verified_at": 1795161600000
+ }
+}

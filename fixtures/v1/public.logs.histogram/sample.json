@@ -1,0 +1,26 @@
+{
+ "data": {
+  "buckets": [
+   {
+    "by_level": {
+     "alert": 1,
+     "critical": 1,
+     "debug": 1,
+     "emergency": 1,
+     "error": 1,
+     "info": 1,
+     "notice": 1,
+     "unknown": 1,
+     "warning": 1
+    },
+    "start_at": 1795161600000,
+    "total": 1
+   }
+  ],
+  "step_seconds": 1,
+  "window": {
+   "from": 1795161600000,
+   "to": 1795161600000
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "data": [
+  {
+   "dismissed_at": 1795161600000,
+   "first_seen_at": 1795161600000,
+   "group": "x",
+   "last_seen_at": 1795161600000,
+   "object_key": "x",
+   "object_kind": "x",
+   "object_names": {
+    "k": "x"
+   },
+   "resolved_at": 1795161600000,
+   "rule_key": "x",
+   "severity": "x",
+   "statement_text": "x",
+   "status": "x",
+   "uuid": "x"
+  }
+ ],
+ "next_cursor": null
+}

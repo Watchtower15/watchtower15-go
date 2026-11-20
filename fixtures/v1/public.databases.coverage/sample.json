@@ -1,0 +1,20 @@
+{
+ "data": {
+  "available": true,
+  "bands": [
+   {
+    "cause": "x",
+    "from": 1795161600000,
+    "reason": "x",
+    "to": 1795161600000
+   }
+  ],
+  "covered_minutes": 1,
+  "expected_minutes": 1,
+  "share": 1.5,
+  "window": {
+   "from": 1795161600000,
+   "to": 1795161600000
+  }
+ }
+}

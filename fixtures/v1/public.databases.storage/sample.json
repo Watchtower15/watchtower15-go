@@ -1,0 +1,36 @@
+{
+ "data": {
+  "ceiling": {
+   "bytes": 1,
+   "source": "x"
+  },
+  "days_to_full": 1,
+  "forecast_status": "x",
+  "growth_bytes_per_day": 1,
+  "measured_at": 1795161600000,
+  "projections": {
+   "days_180": 1,
+   "days_30": 1,
+   "days_365": 1,
+   "days_90": 1
+  },
+  "schemas": [
+   {
+    "key": "x",
+    "name": "x",
+    "size_bytes": 1,
+    "table_count": 1
+   }
+  ],
+  "size_bytes": 1,
+  "tables": [
+   {
+    "key": "x",
+    "name": "x",
+    "rows_estimate": 1,
+    "schema_key": "x",
+    "size_bytes": 1
+   }
+  ]
+ }
+}

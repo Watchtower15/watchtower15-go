@@ -1,0 +1,40 @@
+{
+ "data": {
+  "agent_last_seen_at": 1795161600000,
+  "agent_status": "x",
+  "alarm_summary": {
+   "acknowledged": 1,
+   "critical": 1,
+   "inactive": 1,
+   "ok": 1,
+   "warning": 1
+  },
+  "booted_at": 1795161600000,
+  "connectivity_state": "x",
+  "health_status": "x",
+  "monitoring_health_status": "x",
+  "overall_health_status": "x",
+  "sample": {
+   "cpu_usage_percent": 1.5,
+   "disk_free_gb": 1.5,
+   "disk_io_read_mbps": 1.5,
+   "disk_io_write_mbps": 1.5,
+   "disk_usage_percent": 1.5,
+   "disk_used_gb": 1.5,
+   "load_avg_15m": 1.5,
+   "load_avg_1m": 1.5,
+   "load_avg_5m": 1.5,
+   "memory_free_mb": 1.5,
+   "memory_usage_percent": 1.5,
+   "memory_used_mb": 1.5,
+   "net_in_mbps": 1.5,
+   "net_out_mbps": 1.5,
+   "process_count": 1.5,
+   "sampled_at": 1795161600000,
+   "swap_usage_percent": 1.5,
+   "swap_used_mb": 1.5
+  },
+  "security_health_status": "x",
+  "uuid": "x"
+ }
+}

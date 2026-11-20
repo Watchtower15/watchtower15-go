@@ -1,0 +1,40 @@
+{
+ "data": [
+  {
+   "acknowledged": true,
+   "active": true,
+   "aggregation": "x",
+   "alarm_type": "x",
+   "classification": "x",
+   "comparison_operator": "x",
+   "critical_consecutive_failures_count": 1,
+   "critical_threshold": 1.5,
+   "critical_window_minutes": 1,
+   "description": "x",
+   "inactive_reason": "x",
+   "metric_name": {
+    "a": 1
+   },
+   "name": "x",
+   "rule_slug": {
+    "a": 1
+   },
+   "self_resolving": true,
+   "state": "critical",
+   "state_since": 1795161600000,
+   "unit": "x",
+   "uuid": "x",
+   "warning_consecutive_failures_count": 1,
+   "warning_threshold": 1.5,
+   "warning_window_minutes": 1
+  }
+ ],
+ "meta": {
+  "entity": {
+   "name": "x",
+   "type": "x",
+   "uuid": "x"
+  }
+ },
+ "next_cursor": null
+}

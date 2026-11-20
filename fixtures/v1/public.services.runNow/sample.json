@@ -1,0 +1,61 @@
+{
+ "data": {
+  "active": true,
+  "check_interval_seconds": 1,
+  "collector_last_result_at": 1795161600000,
+  "collector_status": "x",
+  "collector_status_reason": "x",
+  "console_url": "x",
+  "health_status": "x",
+  "latest_reachability": {
+   "checked_at": 1795161600000,
+   "error_message": "x",
+   "is_reachable": true,
+   "response_time_ms": 1
+  },
+  "latest_response": {
+   "body_match": true,
+   "checked_at": 1795161600000,
+   "content_type": "x",
+   "error_message": "x",
+   "http_status_code": 1,
+   "is_up": true,
+   "response_time_ms": 1,
+   "status_match": true
+  },
+  "live_version": 1,
+  "member_limit": 1,
+  "name": "x",
+  "pool_mode": "x",
+  "quorum_n": 1,
+  "run": {
+   "budget_seconds": 1,
+   "fast_retry": {
+    "count": 1,
+    "interval_ms": 1
+   }
+  },
+  "status": "down",
+  "steps": [
+   {
+    "k": {
+     "a": 1
+    }
+   }
+  ],
+  "tags": [
+   {
+    "name": "x",
+    "uuid": "x"
+   }
+  ],
+  "uuid": "x",
+  "variables": [
+   {
+    "k": {
+     "a": 1
+    }
+   }
+  ]
+ }
+}

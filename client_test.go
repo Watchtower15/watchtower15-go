@@ -53,6 +53,11 @@ func TestC1NoCredentialBuildsAndEachCallIsRefused(t *testing.T) {
 		{credentials.KindMetricsToken, "WithMetricsToken", "WT15_METRICS_TOKEN", "metrics_token"},
 		{credentials.KindLogsToken, "WithLogsToken", "WT15_LOGS_TOKEN", "logs_token"},
 	}
+	if _, err := c.Me(context.Background()); err == nil || !strings.Contains(err.Error(), "WithAPIKey") || !strings.Contains(err.Error(), "WT15_API_KEY") {
+		t.Fatalf("Me with no API key: %v", err)
+	} else {
+		_ = asConfigError(t, err)
+	}
 	for _, tc := range cases {
 		_, err := c.core.credential(context.Background(), tc.kind)
 		ce := asConfigError(t, err)

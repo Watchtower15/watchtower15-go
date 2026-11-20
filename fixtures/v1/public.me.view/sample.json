@@ -1,0 +1,24 @@
+{
+ "data": {
+  "key": {
+   "created_at": 1795161600000,
+   "expires_at": 1795161600000,
+   "last_four": "x",
+   "name": "x",
+   "scopes": [
+    "x"
+   ],
+   "uuid": "x"
+  },
+  "organisation": {
+   "name": "x",
+   "uuid": "x"
+  },
+  "user": {
+   "account_type": "person",
+   "email": "x",
+   "name": "x",
+   "uuid": "x"
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "data": [
+  {
+   "cpu_percent": 1.5,
+   "memory_mb": 1.5,
+   "open_files_percent": 1.5,
+   "owner": "x",
+   "process_count": 1,
+   "process_name": "x"
+  }
+ ],
+ "meta": {
+  "other": {
+   "cpu_percent": 1.5,
+   "memory_mb": 1.5,
+   "process_count": 1
+  },
+  "sampled_at": 1795161600000,
+  "server": {
+   "name": "x",
+   "uuid": "x"
+  }
+ },
+ "next_cursor": null
+}

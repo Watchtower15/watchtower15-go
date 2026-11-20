@@ -1,0 +1,25 @@
+{
+ "data": [
+  {
+   "active": true,
+   "check_interval_seconds": 1,
+   "collector_status": "x",
+   "collector_status_reason": "x",
+   "console_url": "x",
+   "health_status": "x",
+   "latest_checked_at": 1795161600000,
+   "latest_response_time_ms": 1,
+   "member_count": 1,
+   "name": "x",
+   "pool_mode": "x",
+   "run_budget_seconds": 1,
+   "status": "down",
+   "step_count": 1,
+   "step_types": [
+    "x"
+   ],
+   "uuid": "x"
+  }
+ ],
+ "next_cursor": null
+}

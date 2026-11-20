@@ -1,0 +1,23 @@
+{
+ "data": {
+  "buckets": [
+   {
+    "bucket": 1795161600000,
+    "http_non_www": 1.5,
+    "http_www": 1.5,
+    "https_non_www": 1.5,
+    "https_www": 1.5,
+    "total": 1
+   }
+  ],
+  "endpoints": [
+   {
+    "checks_30d": 1,
+    "endpoint": "x",
+    "uptime_24h_percent": 1.5,
+    "uptime_30d_percent": 1.5,
+    "uptime_7d_percent": 1.5
+   }
+  ]
+ }
+}

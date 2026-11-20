@@ -1,0 +1,14 @@
+{
+ "data": [
+  {
+   "all_channels": true,
+   "all_groups": true,
+   "all_users": true,
+   "default": true,
+   "name": "x",
+   "notifies_count": 1,
+   "uuid": "x"
+  }
+ ],
+ "next_cursor": null
+}

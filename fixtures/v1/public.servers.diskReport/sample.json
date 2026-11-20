@@ -1,0 +1,25 @@
+{
+ "data": {
+  "report": {
+   "alarm_incident_uuid": "x",
+   "duration_ms": 1,
+   "entry_count": 1,
+   "error": "x",
+   "generated_at": 1795161600000,
+   "largest_bytes": 1,
+   "largest_path": "x",
+   "requested_at": 1795161600000,
+   "status": "x",
+   "trigger": "x",
+   "truncated": true,
+   "unaccounted_bytes": 1,
+   "walked_bytes": 1
+  },
+  "snapshot": {
+   "k": {
+    "a": 1
+   }
+  },
+  "snapshot_error": "x"
+ }
+}

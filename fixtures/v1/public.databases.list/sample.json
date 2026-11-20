@@ -1,0 +1,32 @@
+{
+ "data": [
+  {
+   "active": true,
+   "connections_percent": 1.5,
+   "console_url": "x",
+   "engine": "x",
+   "engine_version": "x",
+   "health_status": "x",
+   "last_received_at": 1795161600000,
+   "name": "x",
+   "over_privileged": true,
+   "privacy_mode": "x",
+   "provider": "x",
+   "qps": 1.5,
+   "status": "x",
+   "status_reason": "x",
+   "storage_days_to_full": 1,
+   "storage_forecast_status": "x",
+   "storage_growth_30d_bytes": 1,
+   "storage_size_bytes": 1,
+   "tags": [
+    {
+     "name": "x",
+     "uuid": "x"
+    }
+   ],
+   "uuid": "x"
+  }
+ ],
+ "next_cursor": null
+}

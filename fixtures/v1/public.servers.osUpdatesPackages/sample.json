@@ -1,0 +1,33 @@
+{
+ "data": [
+  {
+   "advisories": [
+    {
+     "cve_ids": [
+      "x"
+     ],
+     "cve_ids_truncated": true,
+     "id": "x",
+     "severity": "x"
+    }
+   ],
+   "advisories_truncated": true,
+   "advisory": "x",
+   "arch": "x",
+   "available_version": "x",
+   "current_version": "x",
+   "name": "x",
+   "only_at_latest": true,
+   "repository": "x",
+   "security": true,
+   "severity": "x",
+   "vendor_severity": "x"
+  }
+ ],
+ "meta": {
+  "scope": "x",
+  "truncated": true,
+  "updates_total": 1
+ },
+ "next_cursor": null
+}

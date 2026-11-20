@@ -1,0 +1,27 @@
+{
+ "data": [
+  {
+   "active": true,
+   "console_url": "x",
+   "dns_last_changed_at": 1795161600000,
+   "domain_type": "x",
+   "expiry_date": "x",
+   "health_status": "x",
+   "name": "x",
+   "registrar": "x",
+   "scans_enabled": {
+    "dns": true,
+    "expiry": true,
+    "reachability": true,
+    "ssl": true,
+    "whois": true
+   },
+   "ssl_expiry_date": 1795161600000,
+   "ssl_status": "x",
+   "status": "active",
+   "uptime_7d_percent": 1.5,
+   "uuid": "x"
+  }
+ ],
+ "next_cursor": null
+}

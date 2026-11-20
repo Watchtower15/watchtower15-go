@@ -1,0 +1,31 @@
+{
+ "data": {
+  "account_type": "courtesy",
+  "billing": {
+   "currency": "x",
+   "emails": [
+    "x"
+   ]
+  },
+  "courtesy_until": 1795161600000,
+  "limits": {
+   "api": {
+    "per_day": {
+     "limit": 1,
+     "resets_at": 1795161600000,
+     "used": 1
+    },
+    "per_key_per_minute": 1,
+    "per_organisation_per_minute": 1
+   },
+   "resources": {
+    "k": {
+     "limit": 1.5,
+     "used": 1.5
+    }
+   }
+  },
+  "name": "x",
+  "uuid": "x"
+ }
+}

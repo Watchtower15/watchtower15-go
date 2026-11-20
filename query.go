@@ -5,6 +5,7 @@ import (
 	"reflect"
 	"strconv"
 	"sync"
+	"time"
 
 	"github.com/watchtower15/watchtower15-go/internal/query"
 )
@@ -70,7 +71,10 @@ func queryPairs(params any) ([]query.Pair, error) {
 	return pairs, nil
 }
 
-var instantType = reflect.TypeFor[Instant]()
+var (
+	instantType = reflect.TypeFor[Instant]()
+	timeType    = reflect.TypeFor[time.Time]()
+)
 
 func queryValues(v reflect.Value) (values []string, list bool, err error) {
 	for v.IsValid() && v.Kind() == reflect.Pointer {
@@ -85,6 +89,11 @@ func queryValues(v reflect.Value) (values []string, list bool, err error) {
 	if v.Type() == instantType {
 		if iv, ok := v.Interface().(Instant); ok {
 			return []string{strconv.FormatInt(iv.UnixMilli(), 10)}, false, nil
+		}
+	}
+	if v.Type() == timeType {
+		if tv, ok := v.Interface().(time.Time); ok {
+			return []string{strconv.FormatInt(tv.UnixMilli(), 10)}, false, nil
 		}
 	}
 	switch v.Kind() {

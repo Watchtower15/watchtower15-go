@@ -27,7 +27,8 @@ func init() {
 type Client struct {
 	APIServices
 
-	core *core
+	core   *core
+	runner *runner
 }
 
 // NewClient builds a client from options. It reads no environment unless option.WithEnvironment is given, and options apply in order, so a later one wins.
@@ -43,8 +44,8 @@ func NewClient(opts ...option.RequestOption) (*Client, error) {
 	if err != nil {
 		return nil, err
 	}
-	client := &Client{core: c}
-	client.APIServices = newAPIServices(&runner{core: c})
+	client := &Client{core: c, runner: &runner{core: c}}
+	client.APIServices = newAPIServices(client.runner)
 	return client, nil
 }
 

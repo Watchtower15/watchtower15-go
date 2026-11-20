@@ -1,0 +1,23 @@
+{
+ "data": {
+  "classification": "x",
+  "device": "x",
+  "filesystem_type": "x",
+  "first_seen_at": 1795161600000,
+  "free_bytes": 1,
+  "health_status": "x",
+  "inodes_used_percent": 1.5,
+  "monitored": true,
+  "mount_point": "x",
+  "open_incidents": {
+   "acknowledged": 1,
+   "critical": 1,
+   "warning": 1
+  },
+  "read_only": true,
+  "total_gb": 1.5,
+  "used_bytes": 1,
+  "used_percent": 1.5,
+  "uuid": "x"
+ }
+}

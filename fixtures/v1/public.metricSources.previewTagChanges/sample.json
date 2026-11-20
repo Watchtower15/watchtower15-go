@@ -1,0 +1,37 @@
+{
+ "data": {
+  "added": [
+   {
+    "group": "x",
+    "metrics_already": 1,
+    "metrics_gaining": 1,
+    "name": "x",
+    "uuid": "x"
+   }
+  ],
+  "metrics": [
+   {
+    "adds": [
+     "x"
+    ],
+    "metric_key": "x",
+    "name": "x",
+    "removes": [
+     "x"
+    ],
+    "uuid": "x"
+   }
+  ],
+  "metrics_changing": 1,
+  "metrics_count": 1,
+  "removed": [
+   {
+    "group": "x",
+    "metrics_losing": 1,
+    "metrics_without": 1,
+    "name": "x",
+    "uuid": "x"
+   }
+  ]
+ }
+}

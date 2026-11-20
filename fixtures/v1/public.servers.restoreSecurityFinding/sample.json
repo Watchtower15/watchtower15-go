@@ -1,0 +1,45 @@
+{
+ "data": {
+  "dismissal": {
+   "at": 1795161600000,
+   "by": "x",
+   "reason": "x",
+   "review_on": "x",
+   "scope": "x"
+  },
+  "history": [
+   {
+    "by": {
+     "name": "x"
+    },
+    "context": {
+     "k": {
+      "a": 1
+     }
+    },
+    "event": "x",
+    "occurred_at": 1795161600000
+   }
+  ],
+  "indicator": {
+   "k": {
+    "a": 1
+   }
+  },
+  "kind": "indicator",
+  "posture": {
+   "k": {
+    "a": 1
+   }
+  },
+  "severity": "x",
+  "status": "x",
+  "title": "x",
+  "uuid": "x",
+  "vulnerability": {
+   "k": {
+    "a": 1
+   }
+  }
+ }
+}

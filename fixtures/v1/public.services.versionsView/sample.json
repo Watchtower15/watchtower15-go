@@ -1,0 +1,30 @@
+{
+ "data": {
+  "created_at": 1795161600000,
+  "created_by": {
+   "name": "x"
+  },
+  "name": "x",
+  "run": {
+   "k": {
+    "a": 1
+   }
+  },
+  "steps": [
+   {
+    "k": {
+     "a": 1
+    }
+   }
+  ],
+  "uuid": "x",
+  "variables": [
+   {
+    "k": {
+     "a": 1
+    }
+   }
+  ],
+  "version": 1
+ }
+}

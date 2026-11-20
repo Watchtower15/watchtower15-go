@@ -1,0 +1,48 @@
+{
+ "data": {
+  "description": "x",
+  "log_files": [
+   {
+    "path": "x",
+    "source_type": "x",
+    "uuid": "x"
+   }
+  ],
+  "log_folders": [
+   {
+    "extensions": [
+     "x"
+    ],
+    "match_mode": "x",
+    "path": "x",
+    "pattern": "x",
+    "uuid": "x"
+   }
+  ],
+  "logging_disabled": true,
+  "name": "x",
+  "profile_type": "x",
+  "server_led_tag_filter_mode": "x",
+  "server_led_tag_groups": [
+   {
+    "name": "x",
+    "uuid": "x"
+   }
+  ],
+  "server_led_tagging": true,
+  "servers_count": 1,
+  "slug": "x",
+  "tags": [
+   {
+    "name": "x",
+    "uuid": "x"
+   }
+  ],
+  "telemetry_capture_all": true,
+  "telemetry_disabled": true,
+  "telemetry_options": [
+   "x"
+  ],
+  "uuid": "x"
+ }
+}

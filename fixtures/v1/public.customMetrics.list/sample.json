@@ -1,0 +1,29 @@
+{
+ "data": [
+  {
+   "active": true,
+   "alarms_count": 1,
+   "approved_at": 1795161600000,
+   "auto_created": true,
+   "console_url": "x",
+   "health_status": "x",
+   "last_received_at": 1795161600000,
+   "metric_key": "x",
+   "metric_source": {
+    "name": "x",
+    "uuid": "x"
+   },
+   "metric_type": "x",
+   "name": "x",
+   "tags": [
+    {
+     "name": "x",
+     "uuid": "x"
+    }
+   ],
+   "unit": "x",
+   "uuid": "x"
+  }
+ ],
+ "next_cursor": null
+}

@@ -1,0 +1,26 @@
+{
+ "data": [
+  {
+   "active_state": "x",
+   "cpu_percent": 1.5,
+   "description": "x",
+   "first_seen_at": 1795161600000,
+   "health_status": "x",
+   "load_state": "x",
+   "memory_bytes": 1,
+   "missing_since": 1795161600000,
+   "monitored": true,
+   "restarts": 1,
+   "state_changed_at": 1795161600000,
+   "sub_state": "x",
+   "unit_file_state": "x",
+   "unit_name": "x",
+   "uuid": "x"
+  }
+ ],
+ "meta": {
+  "reported_at": 1795161600000,
+  "service_manager": "x"
+ },
+ "next_cursor": null
+}

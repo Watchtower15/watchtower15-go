@@ -1,0 +1,20 @@
+{
+ "data": {
+  "collectors": [
+   {
+    "eligible": true,
+    "excluded_because": "x",
+    "last_probe_at": 1795161600000,
+    "last_probe_ok": true,
+    "last_probe_reason": "x",
+    "probe_pending": true,
+    "role": "x",
+    "server": {
+     "name": "x",
+     "uuid": "x"
+    }
+   }
+  ],
+  "lease_epoch": 1
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "data": [
+  {
+   "action": "x",
+   "action_label": "x",
+   "actor": {
+    "name": "x",
+    "type": "x",
+    "uuid": "x"
+   },
+   "at": 1795161600000,
+   "category": {
+    "name": "x",
+    "slug": "x"
+   },
+   "changes": [
+    {
+     "field": "x",
+     "label": "x"
+    }
+   ],
+   "origin": "x",
+   "subject": {
+    "deleted": true,
+    "name": "x",
+    "type": "x",
+    "uuid": "x"
+   },
+   "uuid": "x",
+   "via": "x"
+  }
+ ],
+ "next_cursor": null
+}

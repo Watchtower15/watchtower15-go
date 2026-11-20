@@ -1,0 +1,16 @@
+{
+ "data": {
+  "allocated_bytes": 1,
+  "facts_at": 1795161600000,
+  "instance_class": "x",
+  "iops": 1,
+  "max_allocated_bytes": 1,
+  "metric_count": 1,
+  "multi_az": true,
+  "performance_insights_enabled": true,
+  "reason": "x",
+  "role": "x",
+  "status": "x",
+  "storage_type": "x"
+ }
+}

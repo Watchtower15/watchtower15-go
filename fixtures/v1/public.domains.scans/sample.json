@@ -1,0 +1,59 @@
+{
+ "data": [
+  {
+   "chain_valid": true,
+   "common_name": "x",
+   "completed_at": 1795161600000,
+   "days_until_expiry": 1,
+   "error_message": "x",
+   "execution_time_ms": 1,
+   "expiry_date": "x",
+   "has_changes": true,
+   "is_expired": true,
+   "is_self_signed": true,
+   "issuer_cn": "x",
+   "issuer_org": "x",
+   "nameservers": [
+    "x"
+   ],
+   "outcome": "x",
+   "records": {
+    "a": [
+     "x"
+    ],
+    "aaaa": [
+     "x"
+    ],
+    "caa": [
+     "x"
+    ],
+    "cname": [
+     "x"
+    ],
+    "mx": [
+     "x"
+    ],
+    "ns": [
+     "x"
+    ],
+    "soa": [
+     "x"
+    ],
+    "txt": [
+     "x"
+    ]
+   },
+   "registrar": "x",
+   "registration_date": "x",
+   "status": "x",
+   "status_codes": [
+    "x"
+   ],
+   "updated_date": "x",
+   "uuid": "x",
+   "valid_from": 1795161600000,
+   "valid_until": 1795161600000
+  }
+ ],
+ "next_cursor": null
+}

@@ -1,0 +1,20 @@
+{
+ "data": {
+  "levels": [
+   {
+    "count": 1,
+    "level": "x"
+   }
+  ],
+  "streams": [
+   {
+    "count": 1,
+    "stream": "x"
+   }
+  ],
+  "window": {
+   "from": 1795161600000,
+   "to": 1795161600000
+  }
+ }
+}

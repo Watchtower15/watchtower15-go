@@ -1,0 +1,21 @@
+{
+ "data": {
+  "servers": [
+   {
+    "agent_version": "x",
+    "carries": 1,
+    "database_capability": true,
+    "excluded_because": "x",
+    "name": "x",
+    "role": "x",
+    "uuid": "x"
+   }
+  ],
+  "warnings": [
+   {
+    "code": "x",
+    "message": "x"
+   }
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "data": {
+  "agent_channel": "x",
+  "agent_status": "x",
+  "enrollment_token": "x",
+  "hostname": "x",
+  "uuid": "x"
+ }
+}

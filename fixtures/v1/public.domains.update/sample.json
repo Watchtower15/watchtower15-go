@@ -1,0 +1,100 @@
+{
+ "data": {
+  "active": true,
+  "certificate": {
+   "chain_valid": true,
+   "common_name": "x",
+   "days_until_expiry": 1,
+   "is_expired": true,
+   "is_self_signed": true,
+   "issuer_cn": "x",
+   "issuer_org": "x",
+   "ssl_status": "x",
+   "valid_from": 1795161600000,
+   "valid_until": 1795161600000
+  },
+  "checks": {
+   "http_non_www": true,
+   "http_www": true,
+   "https_non_www": true,
+   "https_www": true
+  },
+  "console_url": "x",
+  "dns": {
+   "checked_at": 1795161600000,
+   "records": {
+    "a": [
+     "x"
+    ],
+    "aaaa": [
+     "x"
+    ],
+    "caa": [
+     "x"
+    ],
+    "cname": [
+     "x"
+    ],
+    "mx": [
+     "x"
+    ],
+    "ns": [
+     "x"
+    ],
+    "soa": [
+     "x"
+    ],
+    "txt": [
+     "x"
+    ]
+   }
+  },
+  "domain_type": "x",
+  "health_status": "x",
+  "name": "x",
+  "next_scans": [
+   {
+    "at": 1795161600000,
+    "kind": "dns"
+   },
+   {
+    "at": 1795161600000,
+    "kind": "expiry"
+   },
+   {
+    "at": 1795161600000,
+    "kind": "ssl"
+   }
+  ],
+  "registration": {
+   "checked_at": 1795161600000,
+   "days_until_expiry": 1,
+   "expiry_date": "x",
+   "is_expired": true,
+   "nameservers": [
+    "x"
+   ],
+   "registrar": "x",
+   "registration_date": "x",
+   "status_codes": [
+    "x"
+   ],
+   "updated_date": "x"
+  },
+  "scans_enabled": {
+   "dns": true,
+   "expiry": true,
+   "reachability": true,
+   "ssl": true,
+   "whois": true
+  },
+  "status": "active",
+  "tags": [
+   {
+    "name": "x",
+    "uuid": "x"
+   }
+  ],
+  "uuid": "x"
+ }
+}

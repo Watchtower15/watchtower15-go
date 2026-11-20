@@ -1,0 +1,80 @@
+{
+ "data": {
+  "available": true,
+  "other": {
+   "avg_wait_us": 1.5,
+   "calls": 1,
+   "errors": 1,
+   "full_joins": 1,
+   "full_scans": 1,
+   "lock_time_us": 1,
+   "no_good_index_used": 1,
+   "no_index_share": 1.5,
+   "no_index_used": 1,
+   "rows_affected": 1,
+   "rows_examined": 1,
+   "rows_examined_per_row_sent": 1.5,
+   "rows_sent": 1,
+   "sort_merge_passes": 1,
+   "tmp_disk_tables": 1,
+   "tmp_tables": 1,
+   "total_wait_us": 1,
+   "warnings": 1
+  },
+  "reason": "x",
+  "statements": [
+   {
+    "avg_wait_us": 1.5,
+    "calls": 1,
+    "digest_key": "x",
+    "errors": 1,
+    "first_seen_at": 1795161600000,
+    "full_joins": 1,
+    "full_scans": 1,
+    "impact_index": 1.5,
+    "last_seen_at": 1795161600000,
+    "lock_time_us": 1,
+    "no_good_index_used": 1,
+    "no_index_share": 1.5,
+    "no_index_used": 1,
+    "rows_affected": 1,
+    "rows_examined": 1,
+    "rows_examined_per_row_sent": 1.5,
+    "rows_sent": 1,
+    "schema_key": "x",
+    "schema_name": "x",
+    "sort_merge_passes": 1,
+    "statement_text": "x",
+    "text_truncated": true,
+    "tmp_disk_tables": 1,
+    "tmp_tables": 1,
+    "total_wait_us": 1,
+    "warnings": 1
+   }
+  ],
+  "totals": {
+   "avg_wait_us": 1.5,
+   "calls": 1,
+   "errors": 1,
+   "full_joins": 1,
+   "full_scans": 1,
+   "lock_time_us": 1,
+   "no_good_index_used": 1,
+   "no_index_share": 1.5,
+   "no_index_used": 1,
+   "rows_affected": 1,
+   "rows_examined": 1,
+   "rows_examined_per_row_sent": 1.5,
+   "rows_sent": 1,
+   "sort_merge_passes": 1,
+   "tmp_disk_tables": 1,
+   "tmp_tables": 1,
+   "total_wait_us": 1,
+   "warnings": 1
+  },
+  "window": {
+   "from": 1795161600000,
+   "to": 1795161600000
+  }
+ }
+}

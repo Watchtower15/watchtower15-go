@@ -1,0 +1,26 @@
+{
+ "data": {
+  "all_channels": true,
+  "all_groups": true,
+  "all_groups_channels": [
+   "x"
+  ],
+  "all_users": true,
+  "all_users_channels": [
+   "x"
+  ],
+  "default": true,
+  "name": "x",
+  "notifies": [
+   {
+    "channels": [
+     "x"
+    ],
+    "label": "x",
+    "target_type": "x",
+    "target_uuid": "x"
+   }
+  ],
+  "uuid": "x"
+ }
+}

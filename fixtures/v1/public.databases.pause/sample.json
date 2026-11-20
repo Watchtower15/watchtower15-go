@@ -1,0 +1,92 @@
+{
+ "data": {
+  "auth_method": "x",
+  "ca_source": "x",
+  "collector_pool": {
+   "all": [
+    {
+     "name": "x",
+     "uuid": "x"
+    }
+   ],
+   "any": [
+    {
+     "name": "x",
+     "uuid": "x"
+    }
+   ],
+   "selection": "x",
+   "servers": [
+    {
+     "name": "x",
+     "uuid": "x"
+    }
+   ]
+  },
+  "connection_type": "x",
+  "console_url": "x",
+  "credentials": {
+   "keys": {
+    "password": "x",
+    "redaction_key": "x",
+    "user": "x"
+   },
+   "method": "x",
+   "password_parameter": "x",
+   "redaction_key_parameter": "x",
+   "secret": "x",
+   "user": "x"
+  },
+  "description": "x",
+  "engine": "x",
+  "engine_flavour": "x",
+  "engine_version": "x",
+  "health_status": "x",
+  "last_received_at": 1795161600000,
+  "layers_available": {
+   "k": true
+  },
+  "name": "x",
+  "over_privileged": true,
+  "privacy_mode": "x",
+  "provider": "x",
+  "provider_edition": "x",
+  "reference_key_fingerprint": "x",
+  "reported_key_fingerprints": [
+   "x"
+  ],
+  "schema": {
+   "history_started_at": 1795161600000,
+   "last_attempt_at": 1795161600000,
+   "last_change_at": 1795161600000,
+   "last_pass_at": 1795161600000,
+   "next_pass_at": 1795161600000,
+   "object_counts": {
+    "routines": 1,
+    "tables": 1,
+    "views": 1
+   },
+   "outcome": "x",
+   "paused_reason": "x",
+   "paused_since": 1795161600000
+  },
+  "status": "x",
+  "status_reason": "x",
+  "storage": {
+   "ceiling_gib": 1,
+   "days_to_full": 1,
+   "forecast_status": "x",
+   "growth_30d_bytes": 1,
+   "measured_at": 1795161600000,
+   "size_bytes": 1
+  },
+  "tags": [
+   {
+    "name": "x",
+    "uuid": "x"
+   }
+  ],
+  "tls_mode": "x",
+  "uuid": "x"
+ }
+}

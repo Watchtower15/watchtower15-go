@@ -1,0 +1,11 @@
+{
+ "data": {
+  "active": true,
+  "created_at": 1795161600000,
+  "name": "x",
+  "signing_secret_rotated_at": 1795161600000,
+  "signing_secret_set": true,
+  "type": "x",
+  "uuid": "x"
+ }
+}

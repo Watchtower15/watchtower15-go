@@ -1,0 +1,29 @@
+{
+ "data": {
+  "series": [
+   {
+    "labels": {
+     "cpu": "x",
+     "device": "x",
+     "interface": "x",
+     "mount": "x",
+     "state": "x"
+    },
+    "name": "x",
+    "point_meaning": "x",
+    "points": [
+     [
+      1.5
+     ]
+    ],
+    "unit": "x"
+   }
+  ],
+  "source": "x",
+  "step_seconds": 1,
+  "window": {
+   "from": 1795161600000,
+   "to": 1795161600000
+  }
+ }
+}

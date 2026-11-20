@@ -1,0 +1,23 @@
+{
+ "data": {
+  "collector_status": "x",
+  "collector_status_reason": "x",
+  "collectors": [
+   {
+    "eligible": true,
+    "excluded_because": "x",
+    "last_check_at": 1795161600000,
+    "last_check_ok": true,
+    "last_check_reason": "x",
+    "role": "x",
+    "server": {
+     "name": "x",
+     "uuid": "x"
+    }
+   }
+  ],
+  "member_limit": 1,
+  "pool_mode": "x",
+  "quorum_n": 1
+ }
+}

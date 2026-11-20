@@ -1,0 +1,54 @@
+{
+ "data": {
+  "active": true,
+  "created_at": 1795161600000,
+  "custom_metrics_count": 1,
+  "description": "x",
+  "has_ingest_token": true,
+  "health_status": "x",
+  "ingest_token_created_at": 1795161600000,
+  "ingest_token_last_four": "x",
+  "ingest_token_revoked_at": 1795161600000,
+  "last_received_at": 1795161600000,
+  "linked_server_all_tags": [
+   {
+    "group": "x",
+    "name": "x",
+    "uuid": "x"
+   }
+  ],
+  "linked_server_any_tags": [
+   {
+    "group": "x",
+    "name": "x",
+    "uuid": "x"
+   }
+  ],
+  "linked_servers": [
+   {
+    "name": "x",
+    "uuid": "x"
+   }
+  ],
+  "linked_servers_count": 1,
+  "max_requests_per_minute": 1,
+  "name": "x",
+  "shown_metrics_count": 1,
+  "shown_on_servers": [
+   {
+    "name": "x",
+    "uuid": "x"
+   }
+  ],
+  "shown_on_servers_count": 1,
+  "slug": "x",
+  "source_type": "x",
+  "tags": [
+   {
+    "name": "x",
+    "uuid": "x"
+   }
+  ],
+  "uuid": "x"
+ }
+}

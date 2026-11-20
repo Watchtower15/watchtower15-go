@@ -1,0 +1,44 @@
+{
+ "data": {
+  "types": [
+   {
+    "available": true,
+    "counts": {
+     "critical": 1,
+     "healthy": 1,
+     "unknown": 1,
+     "unreachable": 1,
+     "unwatched": 1,
+     "warning": 1
+    },
+    "rows": [
+     {
+      "bucket": "x",
+      "console_url": "x",
+      "entity": {
+       "name": "x",
+       "type": "x",
+       "uuid": "x"
+      },
+      "health": "x",
+      "issue_count": 1,
+      "issues": [
+       {
+        "acknowledged": true,
+        "name": "x",
+        "severity": "x",
+        "since_at": null,
+        "subject": null
+       }
+      ],
+      "note": "x",
+      "since_at": 1795161600000
+     }
+    ],
+    "rows_omitted": 1,
+    "total": 1,
+    "type": "x"
+   }
+  ]
+ }
+}

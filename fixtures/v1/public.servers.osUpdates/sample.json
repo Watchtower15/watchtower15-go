@@ -1,0 +1,83 @@
+{
+ "data": {
+  "at_latest": {
+   "advisory_counts": {
+    "critical": 1,
+    "important": 1,
+    "low": 1,
+    "moderate": 1,
+    "total": 1,
+    "unknown": 1
+   },
+   "checked_at": 1795161600000,
+   "kernel_candidate": "x",
+   "matched_at": 1795161600000,
+   "packages_truncated": true,
+   "reason": "x",
+   "release": "x",
+   "security_by_level": {
+    "critical": 1,
+    "important": 1,
+    "low": 1,
+    "moderate": 1,
+    "unknown": 1
+   },
+   "security_pending_since": 1795161600000,
+   "stale": true,
+   "status": "x",
+   "updates_security": 1,
+   "updates_total": 1
+  },
+  "host": {
+   "packages_truncated": true,
+   "security_by_level": {
+    "critical": 1,
+    "important": 1,
+    "low": 1,
+    "moderate": 1,
+    "unknown": 1
+   },
+   "security_pending_since": 1795161600000,
+   "security_published": true,
+   "updates_security": 1,
+   "updates_total": 1
+  },
+  "kernel": {
+   "newest_present": "x",
+   "running": "x",
+   "update_available": true
+  },
+  "metadata_refreshed_at": 1795161600000,
+  "observed_at": 1795161600000,
+  "package_manager": "x",
+  "reason": "x",
+  "reboot": {
+   "package_count": 1,
+   "required": true,
+   "since": 1795161600000,
+   "source": "x"
+  },
+  "recheck": {
+   "available_at": 1795161600000,
+   "last": {
+    "completed_at": 1795161600000,
+    "expires_at": 1795161600000,
+    "issued_at": 1795161600000,
+    "status": "x",
+    "uuid": "x"
+   },
+   "state": "x"
+  },
+  "release_locked": {
+   "current": "x",
+   "days_behind": 1,
+   "follows_latest": true,
+   "latest": "x",
+   "latest_released_on": "x",
+   "releases_behind": 1
+  },
+  "reported_at": 1795161600000,
+  "stale": true,
+  "status": "x"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "data": [
+  {
+   "level": "x",
+   "logged_at": 1795161600000,
+   "message": "x",
+   "source": {
+    "name": "x",
+    "type": "x",
+    "uuid": "x"
+   },
+   "stream": "x"
+  }
+ ],
+ "meta": {
+  "window": {
+   "from": 1795161600000,
+   "to": 1795161600000
+  }
+ },
+ "next_cursor": null
+}

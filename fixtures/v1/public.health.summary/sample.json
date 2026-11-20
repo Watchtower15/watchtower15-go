@@ -1,0 +1,45 @@
+{
+ "data": {
+  "domains": {
+   "active": 1,
+   "available": true,
+   "critical": 1,
+   "warning": 1
+  },
+  "generated_at": 1795161600000,
+  "log_sources": {
+   "active": 1,
+   "available": true,
+   "critical": 1,
+   "received_last_1h": 1,
+   "received_last_5m": 1,
+   "warning": 1
+  },
+  "scans": {
+   "domains": {
+    "available": true,
+    "last_1h": 1,
+    "last_24h": 1
+   },
+   "services": {
+    "available": true,
+    "last_1h": 1,
+    "last_24h": 1
+   }
+  },
+  "servers": {
+   "active": 1,
+   "available": true,
+   "critical": 1,
+   "seen_last_1h": 1,
+   "seen_last_5m": 1,
+   "warning": 1
+  },
+  "services": {
+   "active": 1,
+   "available": true,
+   "critical": 1,
+   "warning": 1
+  }
+ }
+}

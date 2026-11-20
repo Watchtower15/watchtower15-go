@@ -1,0 +1,21 @@
+{
+ "data": [
+  {
+   "dismissed": true,
+   "epss": 1.5,
+   "fix_state": "x",
+   "fixed_version": "x",
+   "kev": true,
+   "key": "x",
+   "kind": "posture",
+   "package": {
+    "a": 1
+   },
+   "severity": "x",
+   "status": "x",
+   "title": "x",
+   "uuid": "x"
+  }
+ ],
+ "next_cursor": null
+}

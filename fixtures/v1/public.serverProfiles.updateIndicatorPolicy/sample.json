@@ -1,0 +1,20 @@
+{
+ "data": {
+  "indicator": "x",
+  "known_folders": [
+   "x"
+  ],
+  "reason": "x",
+  "review_due": true,
+  "review_on": "x",
+  "scope": "x",
+  "severity": "x",
+  "state": "x",
+  "updated_at": 1795161600000,
+  "updated_by": {
+   "name": "x",
+   "type": "x"
+  },
+  "uuid": "x"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "data": {
+  "servers": [
+   {
+    "agent_last_seen_at": 1795161600000,
+    "agent_version": "x",
+    "carries": 1,
+    "excluded_because": "x",
+    "name": "x",
+    "role": "x",
+    "service_capability": true,
+    "uuid": "x"
+   }
+  ],
+  "warnings": [
+   {
+    "code": "x",
+    "message": "x"
+   }
+  ]
+ }
+}

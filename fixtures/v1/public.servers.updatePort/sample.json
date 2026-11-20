@@ -1,0 +1,22 @@
+{
+ "data": {
+  "addresses": [
+   "x"
+  ],
+  "bind_scope": "x",
+  "charted": true,
+  "closed_at": 1795161600000,
+  "expected": true,
+  "first_seen_at": 1795161600000,
+  "health_status": "x",
+  "is_open": true,
+  "opened_at": 1795161600000,
+  "port": 1,
+  "process_name": "x",
+  "protocol": "x",
+  "retired_at": 1795161600000,
+  "state": "x",
+  "tracked": true,
+  "uuid": "x"
+ }
+}

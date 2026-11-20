@@ -1,0 +1,14 @@
+{
+ "data": {
+  "completed_at": 1795161600000,
+  "domain_uuid": "x",
+  "error_message": "x",
+  "execution_time_ms": 1,
+  "outcome": "x",
+  "queued_at": 1795161600000,
+  "scan_type": "x",
+  "started_at": 1795161600000,
+  "status": "x",
+  "uuid": "x"
+ }
+}

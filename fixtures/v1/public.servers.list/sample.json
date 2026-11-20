@@ -1,0 +1,30 @@
+{
+ "data": [
+  {
+   "active": true,
+   "agent_last_seen_at": 1795161600000,
+   "agent_status": "x",
+   "agent_version": "x",
+   "archived_at": 1795161600000,
+   "connectivity_state": "x",
+   "console_url": "x",
+   "health_status": "x",
+   "hostname": "x",
+   "ip_address": "x",
+   "monitoring_health_status": "x",
+   "name": "x",
+   "os_type": "x",
+   "overall_health_status": "x",
+   "pending_reason": "x",
+   "security_health_status": "x",
+   "tags": [
+    {
+     "name": "x",
+     "uuid": "x"
+    }
+   ],
+   "uuid": "x"
+  }
+ ],
+ "next_cursor": null
+}

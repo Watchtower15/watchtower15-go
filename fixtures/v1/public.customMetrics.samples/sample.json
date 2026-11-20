@@ -1,0 +1,23 @@
+{
+ "data": {
+  "available": true,
+  "metric": {
+   "metric_key": "x",
+   "metric_type": "x",
+   "name": "x",
+   "unit": "x",
+   "uuid": "x"
+  },
+  "next_cursor": "x",
+  "reason": "x",
+  "samples": [
+   [
+    1.5
+   ]
+  ],
+  "window": {
+   "from": 1795161600000,
+   "to": 1795161600000
+  }
+ }
+}

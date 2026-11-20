@@ -1,0 +1,23 @@
+{
+ "data": [
+  {
+   "description": "x",
+   "logging_disabled": true,
+   "name": "x",
+   "profile_type": "x",
+   "servers_count": 1,
+   "slug": "x",
+   "tags": [
+    {
+     "name": "x",
+     "uuid": "x"
+    }
+   ],
+   "telemetry_capture_all": true,
+   "telemetry_disabled": true,
+   "telemetry_options_count": 1,
+   "uuid": "x"
+  }
+ ],
+ "next_cursor": null
+}
