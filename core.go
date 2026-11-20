@@ -55,6 +55,8 @@ type core struct {
 	userAgent      string
 	appInfo        string
 	framework      string
+	// randFloat replaces the random source of the retry jitter in tests.
+	randFloat func() float64
 }
 
 // newCore applies PHP's checks in PHP's order: the bounds, the application name, the credentials, then the URLs.
