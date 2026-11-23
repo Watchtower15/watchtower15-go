@@ -491,8 +491,13 @@ func TestLiveV2EveryGetOperationAnswersWhatTheServerSent(t *testing.T) {
 			ids = append(ids, value)
 		}
 		query := map[string]any{}
+		// A paged operation takes `limit` only when the spec gives it one (GET /alarm-rules is paged and has none).
 		if op.Paged {
-			query["limit"] = 1
+			for _, q := range op.QueryParams {
+				if q.Name == "limit" {
+					query["limit"] = 1
+				}
+			}
 		}
 		for _, q := range op.QueryParams {
 			if !q.Required {
@@ -507,6 +512,17 @@ func TestLiveV2EveryGetOperationAnswersWhatTheServerSent(t *testing.T) {
 					server, zero = zeroUUID, true
 				}
 				query["entity_uuid"] = server
+			case "uuid", "at":
+				if op.ID != "public.logs.context" && op.ID != "public.logs.view" {
+					t.Fatalf("%s: the required parameter %s has no rule", op.ID, q.Name)
+				}
+				// A log entry's neighbours: no entry is known here, so the zero uuid is asked and the answer is the API's 422 of a missing one.
+				if q.Name == "uuid" {
+					query["uuid"] = zeroUUID
+				} else {
+					query["at"] = "2026-01-01T00:00:00Z"
+				}
+				zero = true
 			default:
 				v, ok := "", false
 				if q.Type.Kind == "enum" {
@@ -543,8 +559,12 @@ func TestLiveV2EveryGetOperationAnswersWhatTheServerSent(t *testing.T) {
 			}
 		}
 		if zero {
-			if !errors.Is(err, watchtower15.ErrNotFound) {
-				t.Fatalf("%s with the zero uuid: want ErrNotFound, got %v", op.ID, err)
+			want := watchtower15.ErrNotFound
+			if op.ID == "public.logs.context" || op.ID == "public.logs.view" {
+				want = watchtower15.ErrInvalidRequest // a missing log line is the API's 422 on `uuid`
+			}
+			if !errors.Is(err, want) {
+				t.Fatalf("%s with the zero uuid: want %v, got %v", op.ID, want, err)
 			}
 			checked++
 			continue
