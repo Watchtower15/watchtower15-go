@@ -680,8 +680,8 @@ func TestLiveV4TheAPIsRefusalsAreTheTypedErrors(t *testing.T) {
 	if _, err := c.Servers.View(ctx(t), "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed", &watchtower15.ServersViewParams{}); !errors.Is(err, watchtower15.ErrNotFound) {
 		t.Fatalf("an unknown uuid: want ErrNotFound, got %v", err)
 	}
-	if _, err := c.Servers.List(ctx(t), &watchtower15.ServersListParams{Cursor: watchtower15.String("not-a-cursor")}); !errors.Is(err, watchtower15.ErrInvalidRequest) {
-		t.Fatalf("a bad cursor: want ErrInvalidRequest, got %v", err)
+	if _, err := c.Servers.List(ctx(t), &watchtower15.ServersListParams{Page: watchtower15.Int(0)}); !errors.Is(err, watchtower15.ErrInvalidRequest) {
+		t.Fatalf("page 0: want ErrInvalidRequest, got %v", err)
 	}
 	if _, err := narrow.Domains.List(ctx(t), &watchtower15.DomainsListParams{}); !errors.Is(err, watchtower15.ErrPermission) {
 		t.Fatalf("a narrow key on another area: want ErrPermission, got %v", err)

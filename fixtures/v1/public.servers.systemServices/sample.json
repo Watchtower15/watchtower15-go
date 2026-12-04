@@ -1,16 +1,35 @@
 {
+ "current_page": 1,
  "data": [
   {
+   "absence_accepted_at": 1795161600000,
+   "activation": "x",
+   "active_entered_at": 1795161600000,
    "active_state": "x",
+   "alarm_state": "x",
+   "alarms": [
+    {
+     "acknowledged": true,
+     "incident_uuid": "x",
+     "name": "x",
+     "rule_slug": "x",
+     "state": "x",
+     "state_since": 1795161600000,
+     "uuid": "x"
+    }
+   ],
+   "alarms_armed": true,
    "cpu_percent": 1.5,
    "description": "x",
+   "exit_code": 1,
    "first_seen_at": 1795161600000,
-   "health_status": "x",
+   "healthy": true,
    "load_state": "x",
    "memory_bytes": 1,
    "missing_since": 1795161600000,
    "monitored": true,
    "restarts": 1,
+   "result": "x",
    "state_changed_at": 1795161600000,
    "sub_state": "x",
    "unit_file_state": "x",
@@ -18,9 +37,10 @@
    "uuid": "x"
   }
  ],
+ "last_page": 1,
  "meta": {
   "reported_at": 1795161600000,
   "service_manager": "x"
  },
- "next_cursor": null
+ "per_page": 25
 }

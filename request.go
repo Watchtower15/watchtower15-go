@@ -22,6 +22,11 @@ type RawEnvelope struct {
 	// NextCursor is next_cursor, nil when the answer had none.
 	NextCursor json.RawMessage
 
+	// CurrentPage, PerPage and LastPage are a page list's current_page, per_page and last_page, nil when the answer had none.
+	CurrentPage json.RawMessage
+	PerPage     json.RawMessage
+	LastPage    json.RawMessage
+
 	// Total is total, nil when the answer had none.
 	Total json.RawMessage
 
@@ -131,15 +136,18 @@ func (c *Client) Request(ctx context.Context, method, path string, params map[st
 		return &RawEnvelope{Data: json.RawMessage("null")}, nil
 	}
 	var env struct {
-		Data       json.RawMessage `json:"data"`
-		NextCursor json.RawMessage `json:"next_cursor"`
-		Total      json.RawMessage `json:"total"`
-		Meta       json.RawMessage `json:"meta"`
+		Data        json.RawMessage `json:"data"`
+		NextCursor  json.RawMessage `json:"next_cursor"`
+		CurrentPage json.RawMessage `json:"current_page"`
+		PerPage     json.RawMessage `json:"per_page"`
+		LastPage    json.RawMessage `json:"last_page"`
+		Total       json.RawMessage `json:"total"`
+		Meta        json.RawMessage `json:"meta"`
 	}
 	if err := json.Unmarshal(res.Body, &env); err != nil {
 		return nil, unexpected(op, res.Status, "the answer does not decode: "+err.Error())
 	}
-	return &RawEnvelope{Data: env.Data, NextCursor: env.NextCursor, Total: env.Total, Meta: env.Meta}, nil
+	return &RawEnvelope{Data: env.Data, NextCursor: env.NextCursor, CurrentPage: env.CurrentPage, PerPage: env.PerPage, LastPage: env.LastPage, Total: env.Total, Meta: env.Meta}, nil
 }
 
 // placeholderValue is the text of a placeholder's value: a string or an integer, never a bool or anything else.

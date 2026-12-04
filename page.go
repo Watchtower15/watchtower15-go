@@ -11,14 +11,25 @@ import (
 // ErrNoNextPage is what GetNextPage returns when the page it is called on is the last.
 var ErrNoNextPage = errors.New("watchtower15: there is no next page")
 
-// Page is one page of a list: its items, the cursor of the next page, the total when the call asked for it, and the raw side of the answer. GetNextPage fetches the
-// next page; the …All method of the operation walks every item lazily instead.
+// Page is one page of a list: its items, its paging fields, the total when the call asked for it, and the raw side of the answer. A page list (servers, domains,
+// most lists) answers CurrentPage, PerPage and LastPage and is followed by page; a time list (log search, a service's scans and runs) answers NextCursor and is
+// followed by cursor; the other form's fields stay empty (WT15-API-00031 D8). GetNextPage fetches the next page; the …All method of the operation walks every
+// item lazily instead.
 type Page[T any] struct {
 	// Data is the page's items.
 	Data []T
 
-	// NextCursor is the cursor of the next page, empty when there is none.
+	// NextCursor is the cursor of the next page on a time list, empty on its last page and on a page list.
 	NextCursor string
+
+	// CurrentPage is the page this answer holds, from 1, on a page list; nil on a time list.
+	CurrentPage *int64
+
+	// PerPage is how many items a page holds, on a page list; nil on a time list.
+	PerPage *int64
+
+	// LastPage is the last page, at least 1, on a page list; nil on a time list.
+	LastPage *int64
 
 	// Total is the total count when the call asked for it (include_total), nil otherwise.
 	Total *int64
@@ -29,8 +40,10 @@ type Page[T any] struct {
 	next func(ctx context.Context) (*Page[T], error)
 }
 
-// HasNextPage reports whether another page follows.
-func (p *Page[T]) HasNextPage() bool { return p != nil && p.NextCursor != "" }
+// HasNextPage reports whether another page follows: a cursor on a time list, a CurrentPage below LastPage on a page list.
+func (p *Page[T]) HasNextPage() bool {
+	return p != nil && hasNext(p.NextCursor, p.CurrentPage, p.LastPage)
+}
 
 // GetNextPage fetches the next page, first waiting for a spent rate limit to reset when that is close enough (within 60 seconds), else returning an *Error of kind
 // ErrRateLimited without sending anything. On the last page it returns ErrNoNextPage.
@@ -46,8 +59,17 @@ type MetaPage[T, M any] struct {
 	// Data is the page's items.
 	Data []T
 
-	// NextCursor is the cursor of the next page, empty when there is none.
+	// NextCursor is the cursor of the next page on a time list, empty on its last page and on a page list.
 	NextCursor string
+
+	// CurrentPage is the page this answer holds, from 1, on a page list; nil on a time list.
+	CurrentPage *int64
+
+	// PerPage is how many items a page holds, on a page list; nil on a time list.
+	PerPage *int64
+
+	// LastPage is the last page, at least 1, on a page list; nil on a time list.
+	LastPage *int64
 
 	// Total is the total count when the call asked for it, nil otherwise.
 	Total *int64
@@ -61,8 +83,18 @@ type MetaPage[T, M any] struct {
 	next func(ctx context.Context) (*MetaPage[T, M], error)
 }
 
-// HasNextPage reports whether another page follows.
-func (p *MetaPage[T, M]) HasNextPage() bool { return p != nil && p.NextCursor != "" }
+// HasNextPage reports whether another page follows, as Page.HasNextPage does.
+func (p *MetaPage[T, M]) HasNextPage() bool {
+	return p != nil && hasNext(p.NextCursor, p.CurrentPage, p.LastPage)
+}
+
+// hasNext is whether a page has a next: its cursor on a time list, else a current page below the last on a page list.
+func hasNext(cursor string, current, last *int64) bool {
+	if cursor != "" {
+		return true
+	}
+	return current != nil && last != nil && *current < *last
+}
 
 // GetNextPage fetches the next page, with the pacing of Page.GetNextPage. On the last page it returns ErrNoNextPage.
 func (p *MetaPage[T, M]) GetNextPage(ctx context.Context) (*MetaPage[T, M], error) {
@@ -99,11 +131,12 @@ func (c *core) pace(ctx context.Context, op string, info ResponseInfo, maxWait t
 	}
 }
 
-// withCursor copies a Params and sets its cursor field (the one tagged query:"cursor") to the cursor; a nil Params becomes an empty one of the same type.
-func withCursor(params any, cursor string) (any, error) {
+// withNext copies a Params and sets what asks for the next page: the cursor field (tagged query:"cursor") on a time list, else the page field (tagged
+// query:"page") to the next page's number on a page list; a nil Params becomes an empty one of the same type.
+func withNext(params any, cursor string, page int64) (any, error) {
 	v := reflect.ValueOf(params)
 	if !v.IsValid() {
-		return nil, configError("", "", "a paged operation has Params to carry its cursor")
+		return nil, configError("", "", "a paged operation has Params to carry its cursor or page")
 	}
 	isPtr := v.Kind() == reflect.Pointer
 	typ := v.Type()
@@ -116,12 +149,15 @@ func withCursor(params any, cursor string) (any, error) {
 	} else if !isPtr {
 		cp.Elem().Set(v)
 	}
+	name, next, kind := "cursor", reflect.ValueOf(Some(cursor)), "an optional string"
+	if cursor == "" {
+		name, next, kind = "page", reflect.ValueOf(Some(page)), "an optional integer"
+	}
 	for i := 0; i < typ.NumField(); i++ {
-		if typ.Field(i).Tag.Get("query") == "cursor" {
+		if typ.Field(i).Tag.Get("query") == name {
 			field := cp.Elem().Field(i)
-			next := reflect.ValueOf(Some(cursor))
 			if !next.Type().AssignableTo(field.Type()) {
-				return nil, configError("", "", "the cursor parameter is not an optional string")
+				return nil, configError("", "", "the "+name+" parameter is not "+kind)
 			}
 			field.Set(next)
 			if isPtr {
@@ -130,5 +166,8 @@ func withCursor(params any, cursor string) (any, error) {
 			return cp.Elem().Interface(), nil
 		}
 	}
-	return nil, configError("", "", "a paged operation takes a cursor parameter")
+	if cursor != "" {
+		return nil, configError("", "", "a time list takes a cursor parameter")
+	}
+	return nil, configError("", "", "a page list takes a page parameter")
 }

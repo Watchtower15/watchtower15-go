@@ -159,29 +159,48 @@ func callEmpty(ctx context.Context, r *runner, op string, path []string, params 
 	return nil
 }
 
-// readPage decodes a page's envelope into its items, cursor and total, and the raw meta.
-func readPage[T any](op string, res *transport.Result) (items []T, cursor string, total *int64, meta json.RawMessage, err error) {
+// paging is what a page's envelope says about the pages: the next cursor of a time list, the page fields of a page list (WT15-API-00031 D8), the total.
+type paging struct {
+	cursor                 string
+	current, perPage, last *int64
+	total                  *int64
+}
+
+// nextPage is the number of the page after this one on a page list (0 when the answer named no current page).
+func (pg paging) nextPage() int64 {
+	if pg.current == nil {
+		return 0
+	}
+	return *pg.current + 1
+}
+
+// readPage decodes a page's envelope into its items, its paging fields and total, and the raw meta.
+func readPage[T any](op string, res *transport.Result) (items []T, pg paging, meta json.RawMessage, err error) {
 	var env struct {
-		Data       []json.RawMessage `json:"data"`
-		NextCursor *string           `json:"next_cursor"`
-		Total      *int64            `json:"total"`
-		Meta       json.RawMessage   `json:"meta"`
+		Data        []json.RawMessage `json:"data"`
+		NextCursor  *string           `json:"next_cursor"`
+		CurrentPage *int64            `json:"current_page"`
+		PerPage     *int64            `json:"per_page"`
+		LastPage    *int64            `json:"last_page"`
+		Total       *int64            `json:"total"`
+		Meta        json.RawMessage   `json:"meta"`
 	}
 	if err := json.Unmarshal(res.Body, &env); err != nil {
-		return nil, "", nil, nil, unexpected(op, res.Status, "the answer does not decode: "+err.Error())
+		return nil, paging{}, nil, unexpected(op, res.Status, "the answer does not decode: "+err.Error())
 	}
 	items = make([]T, 0, len(env.Data))
 	for i, raw := range env.Data {
 		var item T
 		if err := json.Unmarshal(raw, &item); err != nil {
-			return nil, "", nil, nil, unexpected(op, res.Status, fmt.Sprintf("item %d does not decode: %v", i, err))
+			return nil, paging{}, nil, unexpected(op, res.Status, fmt.Sprintf("item %d does not decode: %v", i, err))
 		}
 		items = append(items, item)
 	}
+	pg = paging{current: env.CurrentPage, perPage: env.PerPage, last: env.LastPage, total: env.Total}
 	if env.NextCursor != nil {
-		cursor = *env.NextCursor
+		pg.cursor = *env.NextCursor
 	}
-	return items, cursor, env.Total, env.Meta, nil
+	return items, pg, env.Meta, nil
 }
 
 // callMaxWait is the longest wait a call takes before a retry or a next page: its own option, else the client's, else the default (zero).
@@ -198,16 +217,16 @@ func callPage[T any](ctx context.Context, r *runner, op string, path []string, p
 	if err != nil {
 		return nil, err
 	}
-	items, cursor, total, _, err := readPage[T](op, res)
+	items, pg, _, err := readPage[T](op, res)
 	if err != nil {
 		return nil, err
 	}
-	page := &Page[T]{Data: items, NextCursor: cursor, Total: total, Info: info}
+	page := &Page[T]{Data: items, NextCursor: pg.cursor, CurrentPage: pg.current, PerPage: pg.perPage, LastPage: pg.last, Total: pg.total, Info: info}
 	page.next = func(ctx context.Context) (*Page[T], error) {
 		if err := r.core.pace(ctx, op, info, callMaxWait(r.core, opts)); err != nil {
 			return nil, err
 		}
-		again, err := withCursor(params, cursor)
+		again, err := withNext(params, pg.cursor, pg.nextPage())
 		if err != nil {
 			return nil, err
 		}
@@ -221,11 +240,11 @@ func callMetaPage[T, M any](ctx context.Context, r *runner, op string, path []st
 	if err != nil {
 		return nil, err
 	}
-	items, cursor, total, rawMeta, err := readPage[T](op, res)
+	items, pg, rawMeta, err := readPage[T](op, res)
 	if err != nil {
 		return nil, err
 	}
-	page := &MetaPage[T, M]{Data: items, NextCursor: cursor, Total: total, Info: info}
+	page := &MetaPage[T, M]{Data: items, NextCursor: pg.cursor, CurrentPage: pg.current, PerPage: pg.perPage, LastPage: pg.last, Total: pg.total, Info: info}
 	if len(rawMeta) > 0 && string(rawMeta) != "null" {
 		var m M
 		if err := json.Unmarshal(rawMeta, &m); err != nil {
@@ -237,7 +256,7 @@ func callMetaPage[T, M any](ctx context.Context, r *runner, op string, path []st
 		if err := r.core.pace(ctx, op, info, callMaxWait(r.core, opts)); err != nil {
 			return nil, err
 		}
-		again, err := withCursor(params, cursor)
+		again, err := withNext(params, pg.cursor, pg.nextPage())
 		if err != nil {
 			return nil, err
 		}
