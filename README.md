@@ -74,7 +74,7 @@ slog.SetDefault(slog.New(logs))
 ## Support policy
 
 - **Go.** The two Go releases the Go project supports (1.26 and 1.27 today). A new release joins the tested cells by its general availability (1.28: February 2027). Raising the floor is a minor release, announced one release ahead.
-- **Versions.** Semantic Versioning, independent of the API's `v1`. A new API operation is a minor release; a change to the SDK's own exported names or types is a major one, with a new module path (`/v2`); a generated name never changes.
+- **Versions.** Semantic Versioning, independent of the API's `v1`. A new API operation is a minor release; a change to the SDK's own exported names or types is a major one, with a new module path (`/v2`); a generated name never changes within a major version.
 - **Tested.** As `make sdk-tests LANG=go` runs them:
 
   | Cell | Go | Steps |

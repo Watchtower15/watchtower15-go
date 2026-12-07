@@ -7,44 +7,44 @@
   "completed_at": 1795161600000,
   "picked_up_at": 1795161600000,
   "requested_at": 1795161600000,
-  "result": {
-   "reachability": {
-    "error_message": "x",
-    "is_reachable": true,
-    "reason": "x",
-    "response_time_ms": 1
-   },
-   "response": {
-    "assertion_results": [
-     {
-      "comparison": "x",
-      "observed": "x",
-      "observed_length": 1,
-      "observed_type": "x",
-      "passed": true,
-      "reason": "x",
-      "select": "x",
-      "value": "x"
-     }
-    ],
-    "body_format_valid": true,
-    "body_match": true,
-    "content_type": "x",
-    "content_type_match": true,
-    "error_message": "x",
-    "expected_http_statuses": [
-     1
-    ],
-    "http_status_code": 1,
-    "is_up": true,
-    "reason": "x",
-    "response_size_bytes": 1,
-    "response_time_ms": 1,
-    "smtp_enhanced_status": "x",
-    "smtp_reply_code": 1,
-    "smtp_step": "x",
-    "status_match": true
-   }
+  "run": {
+   "attempts": 1,
+   "duration_ms": 1,
+   "reason": "x",
+   "refused_at": "x",
+   "status": "x",
+   "steps": [
+    {
+     "assertions": [
+      {
+       "k": {
+        "a": 1
+       }
+      }
+     ],
+     "attempts": 1,
+     "critical": true,
+     "duration_ms": 1,
+     "evidence_hidden": true,
+     "extractions": [
+      {
+       "k": {
+        "a": 1
+       }
+      }
+     ],
+     "observed": {
+      "k": {
+       "a": 1
+      }
+     },
+     "position": 1,
+     "reason": "x",
+     "status": "x",
+     "step_uuid": "x",
+     "type": "x"
+    }
+   ]
   },
   "status": "x",
   "uuid": "x"

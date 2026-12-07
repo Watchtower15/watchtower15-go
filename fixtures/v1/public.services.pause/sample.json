@@ -7,21 +7,17 @@
   "collector_status_reason": "x",
   "console_url": "x",
   "health_status": "x",
-  "latest_reachability": {
-   "checked_at": 1795161600000,
-   "error_message": "x",
-   "is_reachable": true,
-   "response_time_ms": 1
-  },
-  "latest_response": {
-   "body_match": true,
-   "checked_at": 1795161600000,
-   "content_type": "x",
-   "error_message": "x",
-   "http_status_code": 1,
-   "is_up": true,
-   "response_time_ms": 1,
-   "status_match": true
+  "last_run": {
+   "at": 1795161600000,
+   "duration_ms": 1,
+   "failed_reason": "x",
+   "failed_reason_text": "x",
+   "failed_step": {
+    "name": "x",
+    "position": 1,
+    "uuid": "x"
+   },
+   "verdict": "passing"
   },
   "live_version": 1,
   "member_limit": 1,

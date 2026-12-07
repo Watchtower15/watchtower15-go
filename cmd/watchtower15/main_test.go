@@ -9,6 +9,7 @@ import (
 	"strings"
 	"testing"
 
+	watchtower15 "github.com/watchtower15/watchtower15-go/v2"
 	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
@@ -166,7 +167,7 @@ func TestT8JSONAndVersion(t *testing.T) {
 		t.Fatalf("%+v", got.Checks)
 	}
 	code, out, _ = drive(t, []string{"version"}, env(), healthy)
-	if code != 0 || !strings.HasPrefix(out, "watchtower15-go/1.0.0 go/") {
+	if code != 0 || !strings.HasPrefix(out, "watchtower15-go/"+watchtower15.Version+" go/") {
 		t.Fatalf("%d %q", code, out)
 	}
 }
