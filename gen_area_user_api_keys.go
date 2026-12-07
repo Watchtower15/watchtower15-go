@@ -6,7 +6,7 @@ import (
 	"context"
 	"iter"
 
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 // UserAPIKeysService the calling user's own API keys in the key's organisation: status, scopes and today's calls.

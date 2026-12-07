@@ -6,7 +6,7 @@ import (
 	"context"
 	"iter"
 
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 // LogSourcesService the sources that send logs: their tokens, their settings and what they have sent.

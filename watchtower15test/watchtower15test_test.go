@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	watchtower15 "github.com/watchtower15/watchtower15-go"
-	"github.com/watchtower15/watchtower15-go/option"
-	"github.com/watchtower15/watchtower15-go/watchtower15test"
-	"github.com/watchtower15/watchtower15-go/wt15slog"
+	watchtower15 "github.com/watchtower15/watchtower15-go/v2"
+	"github.com/watchtower15/watchtower15-go/v2/option"
+	"github.com/watchtower15/watchtower15-go/v2/watchtower15test"
+	"github.com/watchtower15/watchtower15-go/v2/wt15slog"
 )
 
 // recordT is a testing.T that records what the code under test reports with Errorf instead of failing.

@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"github.com/watchtower15/watchtower15-go/internal/requestconfig"
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/internal/requestconfig"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 // stepClock is the tests' clock: Now is whatever the test set, and a Sleep is recorded, moves Now by the wait and returns at once.

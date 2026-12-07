@@ -12,9 +12,9 @@ import (
 	"os/signal"
 	"time"
 
-	"github.com/watchtower15/watchtower15-go"
-	"github.com/watchtower15/watchtower15-go/option"
-	"github.com/watchtower15/watchtower15-go/wt15slog"
+	"github.com/watchtower15/watchtower15-go/v2"
+	"github.com/watchtower15/watchtower15-go/v2/option"
+	"github.com/watchtower15/watchtower15-go/v2/wt15slog"
 )
 
 // The examples are the documentation's snippets, compiled by go vet and never run (they have no Output comment): they would need the network.

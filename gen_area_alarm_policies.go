@@ -6,7 +6,7 @@ import (
 	"context"
 	"iter"
 
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 // AlarmPoliciesService alarm policies: who and which channels an alarm notifies.

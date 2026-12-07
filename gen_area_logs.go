@@ -6,7 +6,7 @@ import (
 	"context"
 	"iter"
 
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 // LogsService search, count and facet the organisation's collected log lines over a time window.

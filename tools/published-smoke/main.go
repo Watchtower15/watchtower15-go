@@ -17,8 +17,8 @@ import (
 	"strings"
 	"time"
 
-	watchtower15 "github.com/watchtower15/watchtower15-go"
-	"github.com/watchtower15/watchtower15-go/option"
+	watchtower15 "github.com/watchtower15/watchtower15-go/v2"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 func ok(format string, a ...any) { fmt.Printf("ok   "+format+"\n", a...) }

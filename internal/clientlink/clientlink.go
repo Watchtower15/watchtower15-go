@@ -5,7 +5,7 @@ package clientlink
 import (
 	"log/slog"
 
-	"github.com/watchtower15/watchtower15-go/internal/requestconfig"
+	"github.com/watchtower15/watchtower15-go/v2/internal/requestconfig"
 )
 
 // Info is what a sub-package may know of a client.

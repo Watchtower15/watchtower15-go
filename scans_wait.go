@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 // WaitOptions bounds Scans.WaitUntilFinished. A nil *WaitOptions, and an absent field, take the defaults.

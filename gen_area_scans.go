@@ -5,7 +5,7 @@ package watchtower15
 import (
 	"context"
 
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 // ScansService scans: the checks run on domains and servers, their results and their changes over time.

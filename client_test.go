@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/watchtower15/watchtower15-go/internal/credentials"
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/internal/credentials"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 const hexBody = "77db32f1ae8bff905ba26bea5c6ea364db4b6972a77cd6acdb3a8517ae0982fe"

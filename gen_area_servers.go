@@ -7,7 +7,7 @@ import (
 	"encoding/json"
 	"iter"
 
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 // ServersService monitored servers: their state, metrics, processes, services, packages, security findings and the settings the agent reports against.

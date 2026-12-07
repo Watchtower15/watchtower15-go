@@ -3,7 +3,7 @@ package watchtower15
 import (
 	"context"
 
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 // Me returns the API key's own record: GET /v1/me, the one operation the emitter maps by hand. It needs the API key.

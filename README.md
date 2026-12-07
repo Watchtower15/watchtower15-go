@@ -3,7 +3,7 @@
 The WatchTower15 SDK for Go: the public REST API, custom-metric and log ingest, an aggregator, and an `slog` handler. One concurrency-safe client, the standard library only.
 
 ```sh
-go get github.com/watchtower15/watchtower15-go@v1.0.0
+go get github.com/watchtower15/watchtower15-go/v2@v2.0.0
 ```
 
 The module path is **lowercase**, as Go's module proxy requires; GitHub shows the repository as `Watchtower15`. Go 1.26 or later.
@@ -18,8 +18,8 @@ import (
 	"fmt"
 	"log"
 
-	watchtower15 "github.com/watchtower15/watchtower15-go"
-	"github.com/watchtower15/watchtower15-go/option"
+	watchtower15 "github.com/watchtower15/watchtower15-go/v2"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 func main() {
@@ -41,7 +41,7 @@ Metrics and logs:
 import (
 	"log/slog"
 
-	"github.com/watchtower15/watchtower15-go/wt15slog"
+	"github.com/watchtower15/watchtower15-go/v2/wt15slog"
 )
 
 metrics := watchtower15.NewAggregator(client, watchtower15.AggregatorOptions{

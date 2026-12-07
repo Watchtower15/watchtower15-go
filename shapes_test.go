@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 // The shapes the pinned spec may lack, written as the emitter writes them (E2, E3): test-only, every name unexported so none can meet a generated one. The rows

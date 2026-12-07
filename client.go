@@ -8,8 +8,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/watchtower15/watchtower15-go/internal/clientlink"
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/internal/clientlink"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 func init() {

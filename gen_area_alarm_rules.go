@@ -6,7 +6,7 @@ import (
 	"context"
 	"iter"
 
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 // AlarmRulesService the alarm catalogue: the rules an alarm can be based on, with their defaults.

@@ -7,7 +7,7 @@ import (
 	"log/slog"
 	"time"
 
-	watchtower15 "github.com/watchtower15/watchtower15-go"
+	watchtower15 "github.com/watchtower15/watchtower15-go/v2"
 )
 
 // levelOf maps a slog level to an ingest level: below Info debug; Info to Info+1 info; Info+2 to Warn-1 notice; Warn to Error-1 warning; Error to Error+3 error;

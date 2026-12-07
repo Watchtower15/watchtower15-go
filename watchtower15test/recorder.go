@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	watchtower15 "github.com/watchtower15/watchtower15-go"
-	"github.com/watchtower15/watchtower15-go/internal/credentials"
-	"github.com/watchtower15/watchtower15-go/internal/requestconfig"
+	watchtower15 "github.com/watchtower15/watchtower15-go/v2"
+	"github.com/watchtower15/watchtower15-go/v2/internal/credentials"
+	"github.com/watchtower15/watchtower15-go/v2/internal/requestconfig"
 )
 
 // Call is one request the client sent, as the recorder saw it: the operation, the method and URL, the headers with Authorization masked, and the body gunzipped.

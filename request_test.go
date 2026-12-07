@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 func refused(t *testing.T, c *Client, rec *recorder, method, path string, params map[string]any, opts ...option.RequestOption) *ConfigError {

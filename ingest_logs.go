@@ -5,9 +5,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/watchtower15/watchtower15-go/internal/credentials"
-	"github.com/watchtower15/watchtower15-go/internal/utf8cut"
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/internal/credentials"
+	"github.com/watchtower15/watchtower15-go/v2/internal/utf8cut"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 // LogsPublisher pushes log lines. It needs a log source token (option.WithLogsToken).

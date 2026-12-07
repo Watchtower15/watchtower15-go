@@ -14,7 +14,7 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 // stubIngest is an in-memory ingest endpoint: a RoundTripper that records every push and answers as scripted, so a test never touches the network (and may run in a

@@ -14,7 +14,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 // CheckOptions says what Client.Check does.

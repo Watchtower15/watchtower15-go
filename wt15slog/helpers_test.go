@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	watchtower15 "github.com/watchtower15/watchtower15-go"
-	"github.com/watchtower15/watchtower15-go/internal/requestconfig"
-	"github.com/watchtower15/watchtower15-go/option"
+	watchtower15 "github.com/watchtower15/watchtower15-go/v2"
+	"github.com/watchtower15/watchtower15-go/v2/internal/requestconfig"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 const (

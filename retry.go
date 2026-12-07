@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/watchtower15/watchtower15-go/internal/transport"
+	"github.com/watchtower15/watchtower15-go/v2/internal/transport"
 )
 
 // The retry policies of the operation table (D11): what an operation may safely send again.

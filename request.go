@@ -9,9 +9,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/watchtower15/watchtower15-go/internal/credentials"
-	"github.com/watchtower15/watchtower15-go/internal/query"
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/internal/credentials"
+	"github.com/watchtower15/watchtower15-go/v2/internal/query"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 // RawEnvelope is the envelope of an answer read by Client.Request, its members as the bytes received.

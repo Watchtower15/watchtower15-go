@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/watchtower15/watchtower15-go/internal/query"
+	"github.com/watchtower15/watchtower15-go/v2/internal/query"
 )
 
 // queryField is one field of a Params type carrying a `query` tag.

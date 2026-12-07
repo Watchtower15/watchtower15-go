@@ -8,8 +8,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/watchtower15/watchtower15-go/internal/credentials"
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/internal/credentials"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 // MetricsPublisher pushes custom metric points and lists the token's source. It needs a metric source token (option.WithMetricsToken).

@@ -7,7 +7,7 @@ import (
 	"encoding/json"
 	"iter"
 
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 // ServerProfilesService reusable server profiles: the checks and thresholds a group of servers share.

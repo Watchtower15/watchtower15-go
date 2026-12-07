@@ -1,7 +1,7 @@
 // Command watchtower15 checks a WatchTower15 SDK configuration from the command line:
 //
-//	go run github.com/watchtower15/watchtower15-go/cmd/watchtower15@latest test [--reachability] [--json]
-//	go run github.com/watchtower15/watchtower15-go/cmd/watchtower15@latest version
+//	go run github.com/watchtower15/watchtower15-go/v2/cmd/watchtower15@latest test [--reachability] [--json]
+//	go run github.com/watchtower15/watchtower15-go/v2/cmd/watchtower15@latest version
 //
 // It reads only the process environment (WT15_API_KEY, WT15_METRICS_TOKEN, WT15_LOGS_TOKEN, WT15_API_URL, WT15_INGEST_URL), never an application's .env file, so export the
 // variables first. The exit status is 0 when every check passed, 1 when one failed and 2 when the configuration or the command line is wrong.
@@ -16,8 +16,8 @@ import (
 	"strings"
 	"time"
 
-	watchtower15 "github.com/watchtower15/watchtower15-go"
-	"github.com/watchtower15/watchtower15-go/option"
+	watchtower15 "github.com/watchtower15/watchtower15-go/v2"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 func main() {

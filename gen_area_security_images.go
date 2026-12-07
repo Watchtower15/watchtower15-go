@@ -6,7 +6,7 @@ import (
 	"context"
 	"iter"
 
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 // SecurityImagesService container images running on the organisation's servers, with the servers that run them and the vulnerabilities found in them.

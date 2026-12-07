@@ -6,7 +6,7 @@ import (
 	"context"
 	"iter"
 
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 // OrganisationService the organisation the key acts in: its account type, its limits and what is used, and, for a key that may see billing, its billing details.

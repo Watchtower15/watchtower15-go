@@ -3,8 +3,8 @@ package watchtower15
 import (
 	"time"
 
-	"github.com/watchtower15/watchtower15-go/internal/requestconfig"
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/internal/requestconfig"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 // callSettings is what a call resolves from the client's bounds and its own options.

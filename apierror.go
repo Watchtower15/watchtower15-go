@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/watchtower15/watchtower15-go/internal/transport"
+	"github.com/watchtower15/watchtower15-go/v2/internal/transport"
 )
 
 // The kinds of an *Error, matched by errors.Is: the table is gen_house.go's error_map, row for row.

@@ -9,8 +9,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/watchtower15/watchtower15-go/internal/credentials"
-	"github.com/watchtower15/watchtower15-go/internal/requestconfig"
+	"github.com/watchtower15/watchtower15-go/v2/internal/credentials"
+	"github.com/watchtower15/watchtower15-go/v2/internal/requestconfig"
 )
 
 // RequestOption is an option of a client or of one call. It is an alias of the internal type, so that this package never imports the root package.

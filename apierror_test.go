@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/watchtower15/watchtower15-go/internal/transport"
+	"github.com/watchtower15/watchtower15-go/v2/internal/transport"
 )
 
 func answer(status int, header http.Header, body string) *transport.Result {

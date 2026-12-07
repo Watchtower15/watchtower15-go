@@ -6,7 +6,7 @@ import (
 	"context"
 	"iter"
 
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 // ServicesService monitored services: HTTP, TCP and API checks, their results, their scans and the parameters a check takes.

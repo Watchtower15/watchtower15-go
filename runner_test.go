@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/watchtower15/watchtower15-go/internal/query"
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/internal/query"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 func thingBody(extra string) string { return `{"data":{"id":"t-1"` + extra + `}}` }

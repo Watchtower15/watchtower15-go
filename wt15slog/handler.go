@@ -8,9 +8,9 @@ import (
 	"log/slog"
 	"time"
 
-	watchtower15 "github.com/watchtower15/watchtower15-go"
-	"github.com/watchtower15/watchtower15-go/internal/breaker"
-	"github.com/watchtower15/watchtower15-go/internal/clientlink"
+	watchtower15 "github.com/watchtower15/watchtower15-go/v2"
+	"github.com/watchtower15/watchtower15-go/v2/internal/breaker"
+	"github.com/watchtower15/watchtower15-go/v2/internal/clientlink"
 )
 
 // Options configures a Handler. A zero field takes its default; only a non-zero value outside its bounds is clamped.

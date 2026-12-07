@@ -11,11 +11,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/watchtower15/watchtower15-go/internal/credentials"
-	"github.com/watchtower15/watchtower15-go/internal/query"
-	"github.com/watchtower15/watchtower15-go/internal/requestconfig"
-	"github.com/watchtower15/watchtower15-go/internal/transport"
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/internal/credentials"
+	"github.com/watchtower15/watchtower15-go/v2/internal/query"
+	"github.com/watchtower15/watchtower15-go/v2/internal/requestconfig"
+	"github.com/watchtower15/watchtower15-go/v2/internal/transport"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 // runner executes an operation of the table for the client that owns it.

@@ -9,8 +9,8 @@ import (
 	"sort"
 	"strconv"
 
-	"github.com/watchtower15/watchtower15-go/internal/credentials"
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/internal/credentials"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 // chunkPoints is the most points one request carries.

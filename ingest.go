@@ -11,7 +11,7 @@ import (
 	"regexp"
 	"strconv"
 
-	"github.com/watchtower15/watchtower15-go/internal/chunk"
+	"github.com/watchtower15/watchtower15-go/v2/internal/chunk"
 )
 
 // IngestServices holds the two publishers of the ingest endpoints, which take a source token rather than an API key.

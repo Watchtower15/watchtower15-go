@@ -5,9 +5,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/watchtower15/watchtower15-go/internal/breaker"
-	"github.com/watchtower15/watchtower15-go/internal/requestconfig"
-	"github.com/watchtower15/watchtower15-go/option"
+	"github.com/watchtower15/watchtower15-go/v2/internal/breaker"
+	"github.com/watchtower15/watchtower15-go/v2/internal/requestconfig"
+	"github.com/watchtower15/watchtower15-go/v2/option"
 )
 
 // Clock is the SDK's clock seam: every time it reads goes through Now and every wait through Sleep. Any value with these two methods is one.

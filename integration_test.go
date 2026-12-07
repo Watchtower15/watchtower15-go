@@ -23,9 +23,9 @@ import (
 	"testing"
 	"time"
 
-	watchtower15 "github.com/watchtower15/watchtower15-go"
-	"github.com/watchtower15/watchtower15-go/option"
-	"github.com/watchtower15/watchtower15-go/wt15slog"
+	watchtower15 "github.com/watchtower15/watchtower15-go/v2"
+	"github.com/watchtower15/watchtower15-go/v2/option"
+	"github.com/watchtower15/watchtower15-go/v2/wt15slog"
 )
 
 const zeroUUID = "00000000-0000-4000-8000-000000000000"
