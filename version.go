@@ -2,4 +2,4 @@
 package watchtower15
 
 // Version is the SDK's version: X.Y.Z, and the manifest of this module. The public repository's tag is "v" and this value.
-const Version = "2.1.0"
+const Version = "2.2.0"
